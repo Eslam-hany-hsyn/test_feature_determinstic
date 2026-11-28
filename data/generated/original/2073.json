@@ -1,0 +1,415 @@
+{
+  "convo_id": 2073,
+  "scenario": {
+    "personal": {
+      "account_id": "bhqrugem5t",
+      "customer_name": "joseph banter",
+      "email": "josephb6@email.com",
+      "member_level": "guest",
+      "phone": "(576) 834-0803",
+      "username": "josephb6"
+    },
+    "order": {
+      "street_address": "9558 primrose ave",
+      "full_address": "9558 primrose ave  monterey, ny 2471",
+      "city": "monterey",
+      "num_products": "1",
+      "order_id": "8151790794",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'boots', 'amount': 59, 'image_url': 'images/michael_kors-boots.jpeg'}]",
+      "purchase_date": "2020-03-03",
+      "shipping_status": "delivered",
+      "state": "ny",
+      "zip_code": "2471"
+    },
+    "product": {
+      "names": [
+        "michael_kors boots"
+      ],
+      "amounts": [
+        59
+      ]
+    },
+    "flow": "shipping_issue",
+    "subflow": "cost"
+  },
+  "original": [
+    [
+      "agent",
+      "Hi! How may I help you?"
+    ],
+    [
+      "customer",
+      "I was just looking at my order and the shipping cost is crazy!  Is there anyway to get that waived?"
+    ],
+    [
+      "agent",
+      "Let's check on that. May I have your full name to see your account?"
+    ],
+    [
+      "customer",
+      "Joseph Banter"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Joseph Banter."
+    ],
+    [
+      "agent",
+      "May I now have your username, Order ID and email to verify?"
+    ],
+    [
+      "customer",
+      "Username: josephb6"
+    ],
+    [
+      "customer",
+      "Email Address: josephb6@email.com"
+    ],
+    [
+      "customer",
+      "Order ID: 8151790794"
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "agent",
+      "What is the status of your order?"
+    ],
+    [
+      "customer",
+      "Delivered"
+    ],
+    [
+      "agent",
+      "What is the shipping fee?"
+    ],
+    [
+      "customer",
+      "$150!!!!"
+    ],
+    [
+      "customer",
+      "That has to be a mistake, right?"
+    ],
+    [
+      "agent",
+      "What is your membership level by chance?"
+    ],
+    [
+      "customer",
+      "Guest"
+    ],
+    [
+      "agent",
+      "That is the shipping fee alone? What is the cost of the entire order?"
+    ],
+    [
+      "customer",
+      "The boots were $59 plus shipping of $150. so a total of $209"
+    ],
+    [
+      "action",
+      "A refund has been made for the amount of $150."
+    ],
+    [
+      "agent",
+      "A refund has been made for shipping. Anything else today?"
+    ],
+    [
+      "customer",
+      "Great!  That's all thanks."
+    ],
+    [
+      "agent",
+      "Have a good day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hi! how may i help you?",
+      "turn_count": 1,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        59
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was just looking at my order and the shipping cost is crazy!  is there anyway to get that waived?",
+      "turn_count": 2,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let's check on that. may i have your full name to see your account?",
+      "turn_count": 3,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        2
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "joseph banter",
+      "turn_count": 4,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for joseph banter.",
+      "turn_count": 5,
+      "targets": [
+        "cost",
+        "take_action",
+        "pull-up-account",
+        [
+          "joseph banter"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "may i now have your username, order id and email to verify?",
+      "turn_count": 6,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        30
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "username: <username>",
+      "turn_count": 7,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "email address: <email>",
+      "turn_count": 8,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order id: <order_id>",
+      "turn_count": 9,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 10,
+      "targets": [
+        "cost",
+        "take_action",
+        "validate-purchase",
+        [
+          "josephb6",
+          "josephb6@email.com",
+          "8151790794"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what is the status of your order?",
+      "turn_count": 11,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        39
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "delivered",
+      "turn_count": 12,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what is the shipping fee?",
+      "turn_count": 13,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        50
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "$150!!!!",
+      "turn_count": 14,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that has to be a mistake, right?",
+      "turn_count": 15,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what is your membership level by chance?",
+      "turn_count": 16,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        83
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "guest",
+      "turn_count": 17,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "that is the shipping fee alone? what is the cost of the entire order?",
+      "turn_count": 18,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        53
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "the boots were $<amount> plus shipping of $150. so a total of $209",
+      "turn_count": 19,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a refund has been made for the amount of $150.",
+      "turn_count": 20,
+      "targets": [
+        "cost",
+        "take_action",
+        "offer-refund",
+        [
+          "150"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "a refund has been made for shipping. anything else today?",
+      "turn_count": 21,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        63
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "great!  that's all thanks.",
+      "turn_count": 22,
+      "targets": [
+        "cost",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have a good day!",
+      "turn_count": 23,
+      "targets": [
+        "cost",
+        "retrieve_utterance",
+        null,
+        [],
+        92
+      ]
+    }
+  ]
+}

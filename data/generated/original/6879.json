@@ -1,0 +1,461 @@
+{
+  "convo_id": 6879,
+  "scenario": {
+    "personal": {
+      "customer_name": "rodriguez domingo",
+      "member_level": "silver",
+      "phone": "(264) 870-3562"
+    },
+    "order": {
+      "street_address": "0690 lexington ave",
+      "full_address": "0690 lexington ave  newark, wa 31228",
+      "city": "newark",
+      "state": "wa",
+      "zip_code": "31228"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "membership_4"
+  },
+  "original": [
+    [
+      "customer",
+      "Hello"
+    ],
+    [
+      "customer",
+      "I have a question about your policies"
+    ],
+    [
+      "agent",
+      "Hi, there."
+    ],
+    [
+      "agent",
+      "Okay, what would you like to know?"
+    ],
+    [
+      "customer",
+      "I was reading about your premium memberships. They sound great, especially for someone who shops as much as I do!"
+    ],
+    [
+      "customer",
+      "Can you tell me how long a membership would last after I buy it?"
+    ],
+    [
+      "agent",
+      "They are great!"
+    ],
+    [
+      "agent",
+      "Yes, let me get that information for you."
+    ],
+    [
+      "customer",
+      "Wonderful!"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search membership"
+    ],
+    [
+      "action",
+      "FAQ answer related to membership (question4) was selected."
+    ],
+    [
+      "customer",
+      "I eagerly await your answer"
+    ],
+    [
+      "agent",
+      "Membership lasts for the remainder of the calendar year when you sign up, and the next calendar year as well."
+    ],
+    [
+      "customer",
+      "Oh great"
+    ],
+    [
+      "agent",
+      "It's calculated at the beginning of each month."
+    ],
+    [
+      "customer",
+      "So if I sign up now, it lasts for all of 2020 and then all of 2021 as well?"
+    ],
+    [
+      "agent",
+      "Yes."
+    ],
+    [
+      "customer",
+      "Good, good"
+    ],
+    [
+      "customer",
+      "I am going to purchase one, I think"
+    ],
+    [
+      "agent",
+      "It's quite the deal."
+    ],
+    [
+      "customer",
+      "Thank you for addressing my question so quickly and thoroughly"
+    ],
+    [
+      "customer",
+      "You're very helpful"
+    ],
+    [
+      "agent",
+      "You are so very welcome.  May I help you with anything else?"
+    ],
+    [
+      "customer",
+      "No. You've answered my question"
+    ],
+    [
+      "agent",
+      "Have a wonderful day and happy shopping!"
+    ],
+    [
+      "customer",
+      "Thank you"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hello",
+      "turn_count": 1,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i have a question about your policies",
+      "turn_count": 2,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hi, there.",
+      "turn_count": 3,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        86
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay, what would you like to know?",
+      "turn_count": 4,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was reading about your premium memberships. they sound great, especially for someone who shops as much as i do!",
+      "turn_count": 5,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "can you tell me how long a membership would last after i buy it?",
+      "turn_count": 6,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "they are great!",
+      "turn_count": 7,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        42
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yes, let me get that information for you.",
+      "turn_count": 8,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        58
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "wonderful!",
+      "turn_count": 9,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 10,
+      "targets": [
+        "membership",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search membership",
+      "turn_count": 11,
+      "targets": [
+        "membership",
+        "take_action",
+        "search-membership",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to membership (question4) was selected.",
+      "turn_count": 12,
+      "targets": [
+        "membership",
+        "take_action",
+        "select-faq",
+        [
+          "membership_4"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i eagerly await your answer",
+      "turn_count": 13,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "membership lasts for the remainder of the calendar year when you sign up, and the next calendar year as well.",
+      "turn_count": 14,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        49
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh great",
+      "turn_count": 15,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "it's calculated at the beginning of each month.",
+      "turn_count": 16,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        3
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "so if i sign up now, it lasts for all of 2020 and then all of 2021 as well?",
+      "turn_count": 17,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yes.",
+      "turn_count": 18,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        58
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "good, good",
+      "turn_count": 19,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i am going to purchase one, i think",
+      "turn_count": 20,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "it's quite the deal.",
+      "turn_count": 21,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        56
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you for addressing my question so quickly and thoroughly",
+      "turn_count": 22,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "you're very helpful",
+      "turn_count": 23,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you are so very welcome.  may i help you with anything else?",
+      "turn_count": 24,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no. you've answered my question",
+      "turn_count": 25,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have a wonderful day and happy shopping!",
+      "turn_count": 26,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        82
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you",
+      "turn_count": 27,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

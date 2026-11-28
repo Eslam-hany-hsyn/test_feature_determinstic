@@ -1,0 +1,177 @@
+{
+  "convo_id": 9388,
+  "scenario": {
+    "personal": {
+      "customer_name": "rodriguez domingo",
+      "member_level": "gold",
+      "phone": "(481) 392-7372"
+    },
+    "order": {
+      "street_address": "8380 primrose ave",
+      "full_address": "8380 primrose ave  la fayette, tx 20125",
+      "city": "la fayette",
+      "num_products": "1",
+      "products": "[{'brand': 'calvin_klein', 'product_type': 'shirt', 'amount': 84, 'image_url': 'images/calvin_klein-shirt.jpeg'}]",
+      "state": "tx",
+      "zip_code": "20125"
+    },
+    "product": {
+      "names": [
+        "calvin_klein shirt"
+      ],
+      "amounts": [
+        84
+      ]
+    },
+    "flow": "single_item_query",
+    "subflow": "shirt_how_4"
+  },
+  "original": [
+    [
+      "customer",
+      "Can you tell me more about the calvin klein shirt, specifically how wide the collar is?"
+    ],
+    [
+      "customer",
+      "I was worried about it being too tight"
+    ],
+    [
+      "agent",
+      "Ok"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search shirt"
+    ],
+    [
+      "agent",
+      "Collar sizes are usually 15 inches.  Smaller collars are 14 inches and larger collars are 16 inches"
+    ],
+    [
+      "customer",
+      "Alright thanks for the information, that is all I needed."
+    ],
+    [
+      "agent",
+      "Ok"
+    ],
+    [
+      "agent",
+      "Have a nice day"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "can you tell me more about the calvin klein shirt, specifically how wide the collar is?",
+      "turn_count": 1,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was worried about it being too tight",
+      "turn_count": 2,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok",
+      "turn_count": 3,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        60
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 4,
+      "targets": [
+        "shirt",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search shirt",
+      "turn_count": 5,
+      "targets": [
+        "shirt",
+        "take_action",
+        "search-shirt",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "collar sizes are usually 15 inches.  smaller collars are 14 inches and larger collars are 16 inches",
+      "turn_count": 6,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        12
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "alright thanks for the information, that is all i needed.",
+      "turn_count": 7,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok",
+      "turn_count": 8,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        30
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have a nice day",
+      "turn_count": 9,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    }
+  ]
+}

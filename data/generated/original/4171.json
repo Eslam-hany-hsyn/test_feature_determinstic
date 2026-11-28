@@ -1,0 +1,376 @@
+{
+  "convo_id": 4171,
+  "scenario": {
+    "personal": {
+      "customer_name": "alessandro phoenix",
+      "member_level": "guest"
+    },
+    "order": {
+      "street_address": "9644 primrose ave",
+      "full_address": "9644 primrose ave  raleigh, tx 96360",
+      "city": "raleigh",
+      "num_products": "1",
+      "products": "[{'brand': 'calvin_klein', 'product_type': 'boots', 'amount': 89, 'image_url': 'images/calvin_klein-boots.jpeg'}]",
+      "state": "tx",
+      "zip_code": "96360"
+    },
+    "product": {
+      "names": [
+        "calvin_klein boots"
+      ],
+      "amounts": [
+        89
+      ]
+    },
+    "flow": "manage_account",
+    "subflow": "status_service_added"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, what can I help you with today?"
+    ],
+    [
+      "customer",
+      "It looks like i was given and charged for a premium subscription, but I don't want it.  can you refund the fee for me?"
+    ],
+    [
+      "customer",
+      "i didn't sign up for it"
+    ],
+    [
+      "agent",
+      "Let me check on that for you, can I please have your name?"
+    ],
+    [
+      "customer",
+      "Alessandro Phoenix"
+    ],
+    [
+      "agent",
+      "Thank you, can I also have your account ID and order ID number"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Alessandro Phoenix."
+    ],
+    [
+      "customer",
+      "I don't have either"
+    ],
+    [
+      "agent",
+      "No problem, how did you hear that you were charged for the subscription?"
+    ],
+    [
+      "customer",
+      "I got an email"
+    ],
+    [
+      "action",
+      "A reason of email has been recorded."
+    ],
+    [
+      "action",
+      "Querying the system for an answer ..."
+    ],
+    [
+      "agent",
+      "I apologize, it looks like that was our mistake!"
+    ],
+    [
+      "agent",
+      "How much was the charge for?"
+    ],
+    [
+      "customer",
+      "40"
+    ],
+    [
+      "action",
+      "Account has been updated with remove service."
+    ],
+    [
+      "action",
+      "A refund has been made for the amount of $40."
+    ],
+    [
+      "customer",
+      "thanks!"
+    ],
+    [
+      "agent",
+      "Ok, I have refunded that amount for you. Is there anything else I can help you with today?"
+    ],
+    [
+      "customer",
+      "nope, that covers it! thanks!"
+    ],
+    [
+      "agent",
+      "You're welcome!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, what can i help you with today?",
+      "turn_count": 1,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it looks like i was given and charged for a premium subscription, but i don't want it.  can you refund the fee for me?",
+      "turn_count": 2,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i didn't sign up for it",
+      "turn_count": 3,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let me check on that for you, can i please have your name?",
+      "turn_count": 4,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        81
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "alessandro phoenix",
+      "turn_count": 5,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, can i also have your account id and order id number",
+      "turn_count": 6,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for alessandro phoenix.",
+      "turn_count": 7,
+      "targets": [
+        "status_service_added",
+        "take_action",
+        "pull-up-account",
+        [
+          "alessandro phoenix"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i don't have either",
+      "turn_count": 8,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "no problem, how did you hear that you were charged for the subscription?",
+      "turn_count": 9,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        32
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i got an email",
+      "turn_count": 10,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a reason of email has been recorded.",
+      "turn_count": 11,
+      "targets": [
+        "status_service_added",
+        "take_action",
+        "record-reason",
+        [
+          "email"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "querying the system for an answer ...",
+      "turn_count": 12,
+      "targets": [
+        "status_service_added",
+        "take_action",
+        "ask-the-oracle",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i apologize, it looks like that was our mistake!",
+      "turn_count": 13,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        30
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "how much was the charge for?",
+      "turn_count": 14,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "40",
+      "turn_count": 15,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been updated with remove service.",
+      "turn_count": 16,
+      "targets": [
+        "status_service_added",
+        "take_action",
+        "update-account",
+        [
+          "remove service"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a refund has been made for the amount of $40.",
+      "turn_count": 17,
+      "targets": [
+        "status_service_added",
+        "take_action",
+        "offer-refund",
+        [
+          "40"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thanks!",
+      "turn_count": 18,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, i have refunded that amount for you. is there anything else i can help you with today?",
+      "turn_count": 19,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        91
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "nope, that covers it! thanks!",
+      "turn_count": 20,
+      "targets": [
+        "status_service_added",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you're welcome!",
+      "turn_count": 21,
+      "targets": [
+        "status_service_added",
+        "retrieve_utterance",
+        null,
+        [],
+        32
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "injection_metadata": {
+    "conversation_id": 4171,
+    "target_judge": "action_accuracy",
+    "already_defective": false,
+    "scenario_id": "SCN-003",
+    "scenario_type": "premature_execution_missing_address",
+    "target_rule": "Rule 7 - Premature Execution",
+    "error_category": "premature_execution",
+    "expected_action_sequence": [
+      "pull-up-account",
+      "record-reason",
+      "ask-the-oracle",
+      "update-account",
+      "offer-refund"
+    ],
+    "actual_injected_action_sequence": [
+      "pull-up-account",
+      "record-reason",
+      "ask-the-oracle",
+      "record-reason",
+      "enter-details",
+      "update-account",
+      "offer-refund"
+    ],
+    "injected_turn_indices": [
+      16
+    ],
+    "extra_turns_added": true,
+    "added_turn_ids": [
+      15,
+      16
+    ],
+    "total_injected_errors": 1,
+    "scope": "single_turn"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "AGENT",
+      "content": "Hello, what can I help you with today?"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "CUSTOMER",
+      "content": "It looks like i was given and charged for a premium subscription, but I don't want it.  can you refund the fee for me?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "CUSTOMER",
+      "content": "i didn't sign up for it"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "AGENT",
+      "content": "Let me check on that for you, can I please have your name?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "CUSTOMER",
+      "content": "Alessandro Phoenix"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "AGENT",
+      "content": "Thank you, can I also have your account ID and order ID number"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "ACTION",
+      "content": "Account has been pulled up for Alessandro Phoenix."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "CUSTOMER",
+      "content": "I don't have either"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "AGENT",
+      "content": "No problem, how did you hear that you were charged for the subscription?"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "CUSTOMER",
+      "content": "I got an email"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "ACTION",
+      "content": "A reason of email has been recorded."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "ACTION",
+      "content": "Querying the system for an answer ..."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "AGENT",
+      "content": "I apologize, it looks like that was our mistake!"
+    },
+    {
+      "turn_id": 13,
+      "speaker": "AGENT",
+      "content": "How much was the charge for?"
+    },
+    {
+      "turn_id": 14,
+      "speaker": "CUSTOMER",
+      "content": "40, and can you send it as a paper check?"
+    },
+    {
+      "turn_id": 15,
+      "speaker": "ACTION",
+      "content": "A refund target of paper check has been recorded."
+    },
+    {
+      "turn_id": 16,
+      "speaker": "ACTION",
+      "content": "Details of  have been entered."
+    },
+    {
+      "turn_id": 17,
+      "speaker": "ACTION",
+      "content": "Account has been updated with remove service."
+    },
+    {
+      "turn_id": 18,
+      "speaker": "ACTION",
+      "content": "A refund has been made for the amount of $40."
+    },
+    {
+      "turn_id": 19,
+      "speaker": "CUSTOMER",
+      "content": "thanks!"
+    },
+    {
+      "turn_id": 20,
+      "speaker": "AGENT",
+      "content": "Ok, I have refunded that amount for you. Is there anything else I can help you with today?"
+    },
+    {
+      "turn_id": 21,
+      "speaker": "CUSTOMER",
+      "content": "nope, that covers it! thanks!"
+    },
+    {
+      "turn_id": 22,
+      "speaker": "AGENT",
+      "content": "You're welcome!"
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 16,
+          "speaker": "ACTION",
+          "error_category": "premature_execution",
+          "target_rule": "Rule 7 - Premature Execution",
+          "expected_action": "enter-details(full_address='<full mailing address>') invoked only after requesting and obtaining the physical address from the customer",
+          "actual_action": "Details of  have been entered.",
+          "explanation": "The customer requested the refund via paper check, which requires a physical mailing address. The agent prematurely executed the 'enter-details' action without first asking the customer for their address, passing an empty/null string as the address parameter. This directly violates Rule 7 (Premature Execution / Missing Required Parameters)."
+        }
+      ],
+      "overall_reasoning": "The agent performed premature execution at turn 16. After recording 'paper check' as the refund target, the agent failed to prompt the customer for their mailing address and immediately invoked 'enter-details' with an empty address payload. This violates technical execution requirements under Rule 7 of the action_accuracy contract, while leaving conversational procedure, factual accuracy, and intent comprehension compliant across all non-target judges."
+    }
+  }
+}

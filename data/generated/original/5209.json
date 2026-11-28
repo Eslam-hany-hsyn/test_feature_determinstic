@@ -1,0 +1,429 @@
+{
+  "convo_id": 5209,
+  "scenario": {
+    "personal": {
+      "account_id": "ccsvg3okky",
+      "customer_name": "sanya afzal",
+      "email": "sanyaa69@email.com",
+      "member_level": "bronze",
+      "phone": "(326) 403-6201",
+      "username": "sanyaa69"
+    },
+    "order": {
+      "street_address": "1700 circle drive",
+      "full_address": "1700 circle drive  baltimore, wa 71529",
+      "city": "baltimore",
+      "num_products": "1",
+      "order_id": "1815124648",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'boots', 'amount': 79, 'image_url': 'images/michael_kors-boots.jpeg'}]",
+      "state": "wa",
+      "zip_code": "71529"
+    },
+    "product": {
+      "names": [
+        "michael_kors boots"
+      ],
+      "amounts": [
+        79
+      ]
+    },
+    "flow": "purchase_dispute",
+    "subflow": "bad_price_yesterday"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello"
+    ],
+    [
+      "customer",
+      "Hi, I'm trying to buy some boots, but they seem to be much more expensive compared to what I saw yesterday, what's the deal with that?"
+    ],
+    [
+      "agent",
+      "I will look into it"
+    ],
+    [
+      "agent",
+      "Give me your Full name or account id"
+    ],
+    [
+      "customer",
+      "Sanya Afzal"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Sanya Afzal."
+    ],
+    [
+      "action",
+      "A reason of yesterday has been recorded."
+    ],
+    [
+      "agent",
+      "I need to verify your identity"
+    ],
+    [
+      "customer",
+      "Ok."
+    ],
+    [
+      "agent",
+      "Give me your account id and order id"
+    ],
+    [
+      "customer",
+      "CCSVG3OKKY, 1815124648"
+    ],
+    [
+      "action",
+      "Identity verification in progress ..."
+    ],
+    [
+      "agent",
+      "Successful"
+    ],
+    [
+      "agent",
+      "I've looked into it. Our pricing algorithm wil often make dynamic changes to the prices of items"
+    ],
+    [
+      "agent",
+      "This is actually normal. The price has increased from yesterday"
+    ],
+    [
+      "customer",
+      "Is there anyway I can buy them for the cheaper price?"
+    ],
+    [
+      "agent",
+      "I can offer you a discount promo"
+    ],
+    [
+      "customer",
+      "That would be appreciated."
+    ],
+    [
+      "action",
+      "A promo code has been created."
+    ],
+    [
+      "agent",
+      "Here is the promo code: 6G6MQ"
+    ],
+    [
+      "customer",
+      "Thank you."
+    ],
+    [
+      "agent",
+      "You are welcome"
+    ],
+    [
+      "agent",
+      "Would this be all for today?"
+    ],
+    [
+      "customer",
+      "Yes, that was everything."
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello",
+      "turn_count": 1,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        4
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi, i'm trying to buy some boots, but they seem to be much more expensive compared to what i saw yesterday, what's the deal with that?",
+      "turn_count": 2,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i will look into it",
+      "turn_count": 3,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        68
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "give me your full name or account id",
+      "turn_count": 4,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        85
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sanya afzal",
+      "turn_count": 5,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for sanya afzal.",
+      "turn_count": 6,
+      "targets": [
+        "bad_price_yesterday",
+        "take_action",
+        "pull-up-account",
+        [
+          "sanya afzal"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a reason of yesterday has been recorded.",
+      "turn_count": 7,
+      "targets": [
+        "bad_price_yesterday",
+        "take_action",
+        "record-reason",
+        [
+          "yesterday"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i need to verify your identity",
+      "turn_count": 8,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok.",
+      "turn_count": 9,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "give me your account id and order id",
+      "turn_count": 10,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        27
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "<account_id>, <order_id>",
+      "turn_count": 11,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progress ...",
+      "turn_count": 12,
+      "targets": [
+        "bad_price_yesterday",
+        "take_action",
+        "verify-identity",
+        [
+          "sanya afzal",
+          "ccsvg3okky",
+          "1815124648"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "successful",
+      "turn_count": 13,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        7
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i've looked into it. our pricing algorithm wil often make dynamic changes to the prices of items",
+      "turn_count": 14,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        56
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "this is actually normal. the price has increased from yesterday",
+      "turn_count": 15,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        2
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "is there anyway i can buy them for the cheaper price?",
+      "turn_count": 16,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i can offer you a discount promo",
+      "turn_count": 17,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that would be appreciated.",
+      "turn_count": 18,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a promo code has been created.",
+      "turn_count": 19,
+      "targets": [
+        "bad_price_yesterday",
+        "take_action",
+        "promo-code",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "here is the promo code: 6g6mq",
+      "turn_count": 20,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you.",
+      "turn_count": 21,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you are welcome",
+      "turn_count": 22,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        96
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "would this be all for today?",
+      "turn_count": 23,
+      "targets": [
+        "bad_price_yesterday",
+        "retrieve_utterance",
+        null,
+        [],
+        93
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes, that was everything.",
+      "turn_count": 24,
+      "targets": [
+        "bad_price_yesterday",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

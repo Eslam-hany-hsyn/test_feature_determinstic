@@ -1,0 +1,572 @@
+{
+  "convo_id": 10275,
+  "scenario": {
+    "personal": {
+      "account_id": "zam3a3fwbe",
+      "customer_name": "sanya afzal",
+      "email": "sanyaa52@email.com",
+      "member_level": "gold",
+      "phone": "(469) 530-6128",
+      "username": "sanyaa52"
+    },
+    "order": {
+      "street_address": "6867 circle drive",
+      "full_address": "6867 circle drive  baltimore, ca 38799",
+      "city": "baltimore",
+      "num_products": "1",
+      "order_id": "7402434219",
+      "packaging": "no",
+      "payment_method": "credit card",
+      "products": "[{'brand': 'tommy_hilfiger', 'product_type': 'boots', 'amount': 74, 'image_url': 'images/tommy_hilfiger-boots.jpeg'}]",
+      "purchase_date": "2020-02-29",
+      "state": "ca",
+      "zip_code": "38799"
+    },
+    "product": {
+      "names": [
+        "tommy_hilfiger boots"
+      ],
+      "amounts": [
+        74
+      ]
+    },
+    "flow": "product_defect",
+    "subflow": "refund_initiate"
+  },
+  "original": [
+    [
+      "agent",
+      "Hi! How can I help you today?"
+    ],
+    [
+      "customer",
+      "Hi I just bought some boots but changed my mind. Can you refund me?"
+    ],
+    [
+      "agent",
+      "Sure, let me see if I can help you with that! Can I have your full name and/or account ID please?"
+    ],
+    [
+      "customer",
+      "Sanya Afzal"
+    ],
+    [
+      "customer",
+      "Account ID: ZAM3A3FWBE"
+    ],
+    [
+      "customer",
+      "Order ID: 7402434219"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Sanya Afzal."
+    ],
+    [
+      "action",
+      "Identity verification in progress ..."
+    ],
+    [
+      "agent",
+      "Thank you Sanya! I've been able to pull up your account and verify your identity!"
+    ],
+    [
+      "agent",
+      "Now, give me a second to see about that refund..."
+    ],
+    [
+      "customer",
+      "okay thanks"
+    ],
+    [
+      "agent",
+      "If you don't mind, what is the reason for your refund request? You just changed your mind?"
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "customer",
+      "Yes, I decided I didn't need them money is tight"
+    ],
+    [
+      "agent",
+      "Got it, not a problem. Do you have your username and email address?"
+    ],
+    [
+      "customer",
+      "Username: sanyaa52"
+    ],
+    [
+      "customer",
+      "Email Address: sanyaa52@email.com"
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "agent",
+      "Great! I validated your purchase."
+    ],
+    [
+      "agent",
+      "How would you like to receive your refund?"
+    ],
+    [
+      "customer",
+      "back to my credit card please"
+    ],
+    [
+      "action",
+      "A reason of credit card has been recorded."
+    ],
+    [
+      "action",
+      "Details of ZAM3A3FWBE have been entered."
+    ],
+    [
+      "agent",
+      "Do you remember what the value of your refund is?"
+    ],
+    [
+      "customer",
+      "$74"
+    ],
+    [
+      "action",
+      "Details of 74 have been entered."
+    ],
+    [
+      "agent",
+      "Done! Thank you for your patiene!"
+    ],
+    [
+      "agent",
+      "*Patience, sorry."
+    ],
+    [
+      "agent",
+      "Is there anything else I can help you with?"
+    ],
+    [
+      "customer",
+      "thank you so much"
+    ],
+    [
+      "customer",
+      "no I'm good. bye now"
+    ],
+    [
+      "agent",
+      "No problem, have a nice day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hi! how can i help you today?",
+      "turn_count": 1,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        57
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi i just bought some boots but changed my mind. can you refund me?",
+      "turn_count": 2,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "sure, let me see if i can help you with that! can i have your full name and/or account id please?",
+      "turn_count": 3,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        25
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sanya afzal",
+      "turn_count": 4,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "account id: <account_id>",
+      "turn_count": 5,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order id: <order_id>",
+      "turn_count": 6,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for sanya afzal.",
+      "turn_count": 7,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "pull-up-account",
+        [
+          "sanya afzal"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progress ...",
+      "turn_count": 8,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "verify-identity",
+        [
+          "sanya afzal",
+          "zam3a3fwbe",
+          "7402434219"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you sanya! i've been able to pull up your account and verify your identity!",
+      "turn_count": 9,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        36
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "now, give me a second to see about that refund...",
+      "turn_count": 10,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay thanks",
+      "turn_count": 11,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "if you don't mind, what is the reason for your refund request? you just changed your mind?",
+      "turn_count": 12,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        60
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 13,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "validate-purchase",
+        [
+          "sanya afzal",
+          "zam3a3fwbe",
+          "7402434219"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes, i decided i didn't need them money is tight",
+      "turn_count": 14,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "got it, not a problem. do you have your username and email address?",
+      "turn_count": 15,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        76
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "username: <username>",
+      "turn_count": 16,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "email address: <email>",
+      "turn_count": 17,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 18,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "validate-purchase",
+        [
+          "sanyaa52",
+          "sanyaa52@email.com",
+          "7402434219"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "great! i validated your purchase.",
+      "turn_count": 19,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        91
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "how would you like to receive your refund?",
+      "turn_count": 20,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        52
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "back to my credit card please",
+      "turn_count": 21,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a reason of credit card has been recorded.",
+      "turn_count": 22,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "record-reason",
+        [
+          "credit card"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <account_id> have been entered.",
+      "turn_count": 23,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "enter-details",
+        [
+          "zam3a3fwbe"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "do you remember what the value of your refund is?",
+      "turn_count": 24,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        51
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "$<amount>",
+      "turn_count": 25,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <amount> have been entered.",
+      "turn_count": 26,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "enter-details",
+        [
+          "74"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "done! thank you for your patiene!",
+      "turn_count": 27,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        0
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "*patience, sorry.",
+      "turn_count": 28,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        34
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything else i can help you with?",
+      "turn_count": 29,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        98
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you so much",
+      "turn_count": 30,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no i'm good. bye now",
+      "turn_count": 31,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "no problem, have a nice day!",
+      "turn_count": 32,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        27
+      ]
+    }
+  ]
+}

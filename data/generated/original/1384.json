@@ -1,0 +1,253 @@
+{
+  "convo_id": 1384,
+  "scenario": {
+    "personal": {
+      "customer_name": "norman bouchard",
+      "member_level": "silver",
+      "phone": "(378) 310-8842"
+    },
+    "order": {
+      "street_address": "7791 brushwick dr",
+      "full_address": "7791 brushwick dr  la fayette, wa 990",
+      "city": "la fayette",
+      "state": "wa",
+      "zip_code": "990"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "timing_3"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, how can I help you?"
+    ],
+    [
+      "customer",
+      "Hi! I am wondering when the annual sale is going to end?"
+    ],
+    [
+      "agent",
+      "I'd be glad to check on that for you."
+    ],
+    [
+      "customer",
+      "Can you check for the store that is near my home? I live in La Fayette, WA 990"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search timing"
+    ],
+    [
+      "agent",
+      "Sure, the annual sale begins on January 23rd and ends on January 31st."
+    ],
+    [
+      "customer",
+      "is it the same for all store?"
+    ],
+    [
+      "agent",
+      "You can sign up for our newsletter so you don't miss it next year."
+    ],
+    [
+      "customer",
+      "yeah... ok. Can you sign me up?"
+    ],
+    [
+      "action",
+      "FAQ answer related to timing (question3) was selected."
+    ],
+    [
+      "customer",
+      "hello?"
+    ],
+    [
+      "agent",
+      "Hello, you can select it under email setting when you log into your account. Is there anything else I can assist you with?"
+    ],
+    [
+      "customer",
+      "Ok. that's all. Thanks"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi! i am wondering when the annual sale is going to end?",
+      "turn_count": 2,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i'd be glad to check on that for you.",
+      "turn_count": 3,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        50
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "can you check for the store that is near my home? i live in la fayette, wa <zip_code>",
+      "turn_count": 4,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 5,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search timing",
+      "turn_count": 6,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-timing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "sure, the annual sale begins on january 23rd and ends on january 31st.",
+      "turn_count": 7,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        75
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "is it the same for all store?",
+      "turn_count": 8,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you can sign up for our newsletter so you don't miss it next year.",
+      "turn_count": 9,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        70
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yeah... ok. can you sign me up?",
+      "turn_count": 10,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to timing (question3) was selected.",
+      "turn_count": 11,
+      "targets": [
+        "timing",
+        "take_action",
+        "select-faq",
+        [
+          "timing_3"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hello?",
+      "turn_count": 12,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hello, you can select it under email setting when you log into your account. is there anything else i can assist you with?",
+      "turn_count": 13,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        50
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok. that's all. thanks",
+      "turn_count": 14,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

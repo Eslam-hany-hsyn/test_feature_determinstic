@@ -1,0 +1,291 @@
+{
+  "convo_id": 9654,
+  "scenario": {
+    "personal": {
+      "customer_name": "norman bouchard",
+      "member_level": "gold",
+      "phone": "(151) 862-3533"
+    },
+    "order": {
+      "street_address": "2443 primrose ave",
+      "full_address": "2443 primrose ave  san mateo, tx 20066",
+      "city": "san mateo",
+      "num_products": "1",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'shirt', 'amount': 89, 'image_url': 'images/michael_kors-shirt.jpeg'}]",
+      "state": "tx",
+      "zip_code": "20066"
+    },
+    "product": {
+      "names": [
+        "michael_kors shirt"
+      ],
+      "amounts": [
+        89
+      ]
+    },
+    "flow": "single_item_query",
+    "subflow": "shirt_other_4"
+  },
+  "original": [
+    [
+      "agent",
+      "Hi, how can I help you?"
+    ],
+    [
+      "customer",
+      "I'm looking at a shirt and would like to get some info about it"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search shirt"
+    ],
+    [
+      "agent",
+      "Okay, what would you like to know?"
+    ],
+    [
+      "customer",
+      "I would like to know what type of material it is made of."
+    ],
+    [
+      "action",
+      "FAQ answer related to shirt (other4) was selected."
+    ],
+    [
+      "agent",
+      "We use 100% natural fibers like cotton, linen, and wool. Pure cotton is our most popular material."
+    ],
+    [
+      "customer",
+      "So this one is probably cotton?"
+    ],
+    [
+      "agent",
+      "Yes, to be sure you can check the label on the collar."
+    ],
+    [
+      "customer",
+      "Ok then. So I would have to order it first and then check it later."
+    ],
+    [
+      "agent",
+      "I guess so. But you can be sure that it's 100% natural."
+    ],
+    [
+      "customer",
+      "Ok. Thanks for the info."
+    ],
+    [
+      "agent",
+      "Of course! Is there anything else I can help you with?"
+    ],
+    [
+      "customer",
+      "No, that's all"
+    ],
+    [
+      "agent",
+      "Have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hi, how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i'm looking at a shirt and would like to get some info about it",
+      "turn_count": 2,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 3,
+      "targets": [
+        "shirt",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search shirt",
+      "turn_count": 4,
+      "targets": [
+        "shirt",
+        "take_action",
+        "search-shirt",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay, what would you like to know?",
+      "turn_count": 5,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        92
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i would like to know what type of material it is made of.",
+      "turn_count": 6,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to shirt (other4) was selected.",
+      "turn_count": 7,
+      "targets": [
+        "shirt",
+        "take_action",
+        "select-faq",
+        [
+          "shirt_other_4"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "we use 100% natural fibers like cotton, linen, and wool. pure cotton is our most popular material.",
+      "turn_count": 8,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        19
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "so this one is probably cotton?",
+      "turn_count": 9,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yes, to be sure you can check the label on the collar.",
+      "turn_count": 10,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        99
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok then. so i would have to order it first and then check it later.",
+      "turn_count": 11,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i guess so. but you can be sure that it's 100% natural.",
+      "turn_count": 12,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        70
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok. thanks for the info.",
+      "turn_count": 13,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "of course! is there anything else i can help you with?",
+      "turn_count": 14,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        98
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no, that's all",
+      "turn_count": 15,
+      "targets": [
+        "shirt",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have a great day!",
+      "turn_count": 16,
+      "targets": [
+        "shirt",
+        "retrieve_utterance",
+        null,
+        [],
+        90
+      ]
+    }
+  ]
+}

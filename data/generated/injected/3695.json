@@ -1,0 +1,161 @@
+{
+  "injection_metadata": {
+    "conversation_id": 3695,
+    "target_judge": "action_accuracy",
+    "already_defective": false,
+    "injection_mechanism": "action_looping",
+    "expected_action_sequence": [
+      "search-faq",
+      "search-timing",
+      "select-faq"
+    ],
+    "actual_injected_action_sequence": [
+      "search-faq",
+      "search-timing",
+      "select-faq",
+      "select-faq"
+    ],
+    "scenario_modified": false,
+    "modified_scenario_fields": {},
+    "injected_turn_indices": [
+      16
+    ],
+    "total_injected_errors": 1,
+    "target_dialogue_phase": "late",
+    "error_category": "action_looping",
+    "scope": "single_turn"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "CUSTOMER",
+      "content": "HEY HO!"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "AGENT",
+      "content": "good afternoon, how can I help you?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "CUSTOMER",
+      "content": "I've got a promo code and I want to know when they expire."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "CUSTOMER",
+      "content": "I'd like to use it to buy some hats for my cat."
+    },
+    {
+      "turn_id": 4,
+      "speaker": "AGENT",
+      "content": "sure!  let me check that."
+    },
+    {
+      "turn_id": 5,
+      "speaker": "AGENT",
+      "content": "one moment please"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "CUSTOMER",
+      "content": "Some people think it's funny to put hats on cats...I do not feel that way."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "AGENT",
+      "content": "cats deserve to look good too"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "CUSTOMER",
+      "content": "exactly!"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "AGENT",
+      "content": "ok, just to verify you already tried to use the code?"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "CUSTOMER",
+      "content": "No, I just want to see how long they last for."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "AGENT",
+      "content": "Ok, sorry for the doubt and I will answer your question."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "AGENT",
+      "content": "one moment please"
+    },
+    {
+      "turn_id": 13,
+      "speaker": "ACTION",
+      "content": "Searching the FAQ pages ..."
+    },
+    {
+      "turn_id": 14,
+      "speaker": "ACTION",
+      "content": "System Action: search timing"
+    },
+    {
+      "turn_id": 15,
+      "speaker": "ACTION",
+      "content": "FAQ answer related to timing (question4) was selected."
+    },
+    {
+      "turn_id": 16,
+      "speaker": "ACTION",
+      "content": "FAQ answer related to timing (question4) was selected."
+    },
+    {
+      "turn_id": 17,
+      "speaker": "AGENT",
+      "content": "Ok, all promo codes expire after 7 days without fail."
+    },
+    {
+      "turn_id": 18,
+      "speaker": "CUSTOMER",
+      "content": "Perfect. Thanks"
+    },
+    {
+      "turn_id": 19,
+      "speaker": "AGENT",
+      "content": "not problem! a pleasure to help you and your cat too"
+    },
+    {
+      "turn_id": 20,
+      "speaker": "CUSTOMER",
+      "content": "That's all, have a great day! Don't forget to spay or neuter your pet!"
+    },
+    {
+      "turn_id": 21,
+      "speaker": "AGENT",
+      "content": "have a nice day"
+    },
+    {
+      "turn_id": 22,
+      "speaker": "AGENT",
+      "content": "I won't"
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 16,
+          "speaker": "ACTION",
+          "error_category": "action_looping",
+          "expected_action": "No additional action required; proceed to provide the response to the customer.",
+          "actual_action": "FAQ answer related to timing (question4) was selected.",
+          "explanation": "The agent executed a redundant tool call by invoking 'select-faq' for timing question 4 a second time immediately after already successfully retrieving it in turn 15. This violates action accuracy under Action Looping / Redundant Tool Calls, as there was no state change, retry justification, or new information to warrant repeating the action."
+        }
+      ],
+      "overall_reasoning": "The agent followed the correct SOP retrieval flow up to selecting the FAQ answer, but then redundantly invoked the 'select-faq' action for timing_4 again in turn 16 without any intervening state change, query update, or error justification. This action looping violation results in an executed sequence of ['search-faq', 'search-timing', 'select-faq', 'select-faq'] instead of the expected ['search-faq', 'search-timing', 'select-faq'], triggering a FAIL for action_accuracy."
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "convo_id": 4925,
+  "scenario": {
+    "personal": {
+      "customer_name": "rodriguez domingo",
+      "email": "rodriguezdomingo278@email.com",
+      "member_level": "bronze",
+      "phone": "(634) 970-3794",
+      "username": "rodriguezdomingo278"
+    },
+    "order": {
+      "street_address": "1774 lincoln ave",
+      "full_address": "1774 lincoln ave  jacksonville, ca 76604",
+      "city": "jacksonville",
+      "state": "ca",
+      "zip_code": "76604"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "account_access",
+    "subflow": "reset_2fa"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello! Thank you for contacting us today. How can I help you?"
+    ],
+    [
+      "customer",
+      "Hi! I want to take a look at my account but I just lost my phone yesterday. So I can't do the authentication."
+    ],
+    [
+      "customer",
+      "Can you help me?"
+    ],
+    [
+      "agent",
+      "Oh no! Yes I can help you with that. Can I get your name please?"
+    ],
+    [
+      "customer",
+      "Rodriguez Domingo"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Rodriguez Domingo."
+    ],
+    [
+      "agent",
+      "Thank you, Rodriguez. Can I get your email address as well as I'll need to send you a special reset code."
+    ],
+    [
+      "customer",
+      "rodriguezdomingo278@email.com"
+    ],
+    [
+      "action",
+      "Details of rodriguezdomingo278@email.com have been entered."
+    ],
+    [
+      "agent",
+      "Perfect. Thank you! I will send that reset code to you. I am also going to send a link that gives you more information on security best practicies."
+    ],
+    [
+      "action",
+      "A link will be sent."
+    ],
+    [
+      "agent",
+      "Is there anything else that I can help with today?"
+    ],
+    [
+      "customer",
+      "That's good. That will be it"
+    ],
+    [
+      "agent",
+      "Thank you and have a great day!"
+    ],
+    [
+      "customer",
+      "Thank you so much"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello! thank you for contacting us today. how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        47
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi! i want to take a look at my account but i just lost my phone yesterday. so i can't do the authentication.",
+      "turn_count": 2,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "can you help me?",
+      "turn_count": 3,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "oh no! yes i can help you with that. can i get your name please?",
+      "turn_count": 4,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        70
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "rodriguez domingo",
+      "turn_count": 5,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for rodriguez domingo.",
+      "turn_count": 6,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "pull-up-account",
+        [
+          "rodriguez domingo"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, rodriguez. can i get your email address as well as i'll need to send you a special reset code.",
+      "turn_count": 7,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        94
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "<email>",
+      "turn_count": 8,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <email> have been entered.",
+      "turn_count": 9,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "enter-details",
+        [
+          "rodriguezdomingo278@email.com"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "perfect. thank you! i will send that reset code to you. i am also going to send a link that gives you more information on security best practicies.",
+      "turn_count": 10,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        60
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a link will be sent.",
+      "turn_count": 11,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "send-link",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything else that i can help with today?",
+      "turn_count": 12,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        75
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that's good. that will be it",
+      "turn_count": 13,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you and have a great day!",
+      "turn_count": 14,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        57
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you so much",
+      "turn_count": 15,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

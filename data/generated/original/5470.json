@@ -1,0 +1,451 @@
+{
+  "convo_id": 5470,
+  "scenario": {
+    "personal": {
+      "customer_name": "albert sanders",
+      "email": "alberts6@email.com",
+      "member_level": "bronze",
+      "phone": "(969) 541-3885",
+      "username": "alberts6"
+    },
+    "order": {
+      "street_address": "7293 primrose ave",
+      "full_address": "7293 primrose ave  brighton, ca 69401",
+      "city": "brighton",
+      "num_products": "1",
+      "products": "[{'brand': 'tommy_hilfiger', 'product_type': 'shirt', 'amount': 79, 'image_url': 'images/tommy_hilfiger-shirt.jpeg'}]",
+      "state": "ca",
+      "zip_code": "69401"
+    },
+    "product": {
+      "names": [
+        "tommy_hilfiger shirt"
+      ],
+      "amounts": [
+        79
+      ]
+    },
+    "flow": "troubleshoot_site",
+    "subflow": "slow_speed"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, how can I help you?"
+    ],
+    [
+      "customer",
+      "Ugh, I don't mean to be rude but this site is running soooo slow today. Is something wrong?"
+    ],
+    [
+      "agent",
+      "oh I see, everything is in order as I see. Let's do a series of steps and see which one can help you solve."
+    ],
+    [
+      "customer",
+      "alright sure, lets try that."
+    ],
+    [
+      "agent",
+      "Have you already tried to log out of your account and log back in?"
+    ],
+    [
+      "action",
+      "Agent is looking for solutions ..."
+    ],
+    [
+      "customer",
+      "Doing that now."
+    ],
+    [
+      "agent",
+      "ok"
+    ],
+    [
+      "customer",
+      "Hmm no go, even logging back in took way longer than normal :/"
+    ],
+    [
+      "agent",
+      "ok, try to enter other websites to verify that it is not just our website"
+    ],
+    [
+      "action",
+      "Agent is looking for solutions ..."
+    ],
+    [
+      "customer",
+      "Alright one second."
+    ],
+    [
+      "customer",
+      "Just tried amazon it worked just fine."
+    ],
+    [
+      "customer",
+      "Is there anything else we could try?"
+    ],
+    [
+      "agent",
+      "yes one moment"
+    ],
+    [
+      "agent",
+      "Ok, now let me know if you have multiple tabs open in the browser and other programs running at the same time."
+    ],
+    [
+      "customer",
+      "I've got a couple other rungs running let me try closing them."
+    ],
+    [
+      "agent",
+      "if so try to close everything"
+    ],
+    [
+      "customer",
+      "alright refreshing the page..."
+    ],
+    [
+      "customer",
+      "Oh! it popped right up!"
+    ],
+    [
+      "customer",
+      "Haha i'm sorry I guess it was my fault"
+    ],
+    [
+      "agent",
+      "I'm glad to hear it"
+    ],
+    [
+      "agent",
+      "a pleasure to help you"
+    ],
+    [
+      "customer",
+      "Thanks su much!"
+    ],
+    [
+      "customer",
+      "so*"
+    ],
+    [
+      "agent",
+      "bye ^^"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        13
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ugh, i don't mean to be rude but this site is running soooo slow today. is something wrong?",
+      "turn_count": 2,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "oh i see, everything is in order as i see. let's do a series of steps and see which one can help you solve.",
+      "turn_count": 3,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        84
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "alright sure, lets try that.",
+      "turn_count": 4,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have you already tried to log out of your account and log back in?",
+      "turn_count": 5,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        90
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "agent is looking for solutions ...",
+      "turn_count": 6,
+      "targets": [
+        "slow_speed",
+        "take_action",
+        "log-out-in",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "doing that now.",
+      "turn_count": 7,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok",
+      "turn_count": 8,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hmm no go, even logging back in took way longer than normal :/",
+      "turn_count": 9,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, try to enter other websites to verify that it is not just our website",
+      "turn_count": 10,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        90
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "agent is looking for solutions ...",
+      "turn_count": 11,
+      "targets": [
+        "slow_speed",
+        "take_action",
+        "try-again",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "alright one second.",
+      "turn_count": 12,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "just tried amazon it worked just fine.",
+      "turn_count": 13,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "is there anything else we could try?",
+      "turn_count": 14,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yes one moment",
+      "turn_count": 15,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, now let me know if you have multiple tabs open in the browser and other programs running at the same time.",
+      "turn_count": 16,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        94
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i've got a couple other rungs running let me try closing them.",
+      "turn_count": 17,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "if so try to close everything",
+      "turn_count": 18,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        10
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "alright refreshing the page...",
+      "turn_count": 19,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh! it popped right up!",
+      "turn_count": 20,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "haha i'm sorry i guess it was my fault",
+      "turn_count": 21,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i'm glad to hear it",
+      "turn_count": 22,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        5
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "a pleasure to help you",
+      "turn_count": 23,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        55
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thanks su much!",
+      "turn_count": 24,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "so*",
+      "turn_count": 25,
+      "targets": [
+        "slow_speed",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "bye ^^",
+      "turn_count": 26,
+      "targets": [
+        "slow_speed",
+        "retrieve_utterance",
+        null,
+        [],
+        28
+      ]
+    }
+  ]
+}

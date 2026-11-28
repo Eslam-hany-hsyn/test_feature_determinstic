@@ -1,0 +1,339 @@
+{
+  "convo_id": 2104,
+  "scenario": {
+    "personal": {
+      "customer_name": "sanya afzal",
+      "email": "sanyaa09@email.com",
+      "member_level": "gold",
+      "phone": "(193) 014-5095",
+      "username": "sanyaa09"
+    },
+    "order": {
+      "street_address": "6126 lexington ave",
+      "full_address": "6126 lexington ave  baltimore, ca 22681",
+      "city": "baltimore",
+      "num_products": "1",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'boots', 'amount': 94, 'image_url': 'images/michael_kors-boots.jpeg'}]",
+      "state": "ca",
+      "zip_code": "22681"
+    },
+    "product": {
+      "names": [
+        "michael_kors boots"
+      ],
+      "amounts": [
+        94
+      ]
+    },
+    "flow": "troubleshoot_site",
+    "subflow": "credit_card"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello! How can I help you today?"
+    ],
+    [
+      "customer",
+      "Hi I am trying to make a purchase but my credit card keeps getting rejected. I know it's good. What can I do?"
+    ],
+    [
+      "agent",
+      "Ok, give me one second and I can help you with that."
+    ],
+    [
+      "customer",
+      "ok"
+    ],
+    [
+      "agent",
+      "Can you please try entering it one more time please."
+    ],
+    [
+      "customer",
+      "ok hold on"
+    ],
+    [
+      "action",
+      "Agent is looking for solutions ..."
+    ],
+    [
+      "customer",
+      "no, still doesn't work"
+    ],
+    [
+      "agent",
+      "If that doesn't work, can you please try logging out, then back in and see if that works"
+    ],
+    [
+      "action",
+      "Agent is looking for solutions ..."
+    ],
+    [
+      "customer",
+      "keeps saying my card is invalid"
+    ],
+    [
+      "customer",
+      "ok hold on let me try that"
+    ],
+    [
+      "agent",
+      "Sure, take your time."
+    ],
+    [
+      "customer",
+      "hey it works now!"
+    ],
+    [
+      "customer",
+      "what happened?"
+    ],
+    [
+      "agent",
+      "Yay! I'm glad it worked. I'm not sure sometimes the website or your browser can have a bug."
+    ],
+    [
+      "agent",
+      "Is there anything else I can help you with today?"
+    ],
+    [
+      "customer",
+      "no that's it"
+    ],
+    [
+      "agent",
+      "I hope you have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello! how can i help you today?",
+      "turn_count": 1,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        9
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi i am trying to make a purchase but my credit card keeps getting rejected. i know it's good. what can i do?",
+      "turn_count": 2,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, give me one second and i can help you with that.",
+      "turn_count": 3,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok",
+      "turn_count": 4,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "can you please try entering it one more time please.",
+      "turn_count": 5,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        42
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok hold on",
+      "turn_count": 6,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "agent is looking for solutions ...",
+      "turn_count": 7,
+      "targets": [
+        "credit_card",
+        "take_action",
+        "try-again",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no, still doesn't work",
+      "turn_count": 8,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "if that doesn't work, can you please try logging out, then back in and see if that works",
+      "turn_count": 9,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        0
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "agent is looking for solutions ...",
+      "turn_count": 10,
+      "targets": [
+        "credit_card",
+        "take_action",
+        "log-out-in",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "keeps saying my card is invalid",
+      "turn_count": 11,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok hold on let me try that",
+      "turn_count": 12,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "sure, take your time.",
+      "turn_count": 13,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        7
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hey it works now!",
+      "turn_count": 14,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "what happened?",
+      "turn_count": 15,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yay! i'm glad it worked. i'm not sure sometimes the website or your browser can have a bug.",
+      "turn_count": 16,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        25
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything else i can help you with today?",
+      "turn_count": 17,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        42
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no that's it",
+      "turn_count": 18,
+      "targets": [
+        "credit_card",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i hope you have a great day!",
+      "turn_count": 19,
+      "targets": [
+        "credit_card",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    }
+  ]
+}

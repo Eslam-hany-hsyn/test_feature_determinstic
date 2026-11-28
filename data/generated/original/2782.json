@@ -1,0 +1,401 @@
+{
+  "convo_id": 2782,
+  "scenario": {
+    "personal": {
+      "account_id": "tmtp3sam7w",
+      "customer_name": "norman bouchard",
+      "email": "nb290382@email.com",
+      "member_level": "guest",
+      "phone": "(590) 178-8684",
+      "username": "nb290382"
+    },
+    "order": {
+      "street_address": "4908 circle drive",
+      "full_address": "4908 circle drive  monterey, wa 9935",
+      "city": "monterey",
+      "num_products": "1",
+      "order_id": "2055009005",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'jacket', 'amount': 99, 'image_url': 'images/michael_kors-jacket.jpeg'}]",
+      "purchase_date": "2020-02-17",
+      "shipping_status": "order received",
+      "state": "wa",
+      "zip_code": "9935"
+    },
+    "product": {
+      "names": [
+        "michael_kors jacket"
+      ],
+      "amounts": [
+        99
+      ]
+    },
+    "flow": "shipping_issue",
+    "subflow": "manage"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, how can I help you?"
+    ],
+    [
+      "customer",
+      "I would like to cancel my shipping order"
+    ],
+    [
+      "agent",
+      "Okay, can I please have your full name and ask why you would like to cancel?"
+    ],
+    [
+      "customer",
+      "I ordered the wrong thing on accident"
+    ],
+    [
+      "customer",
+      "Norman Bouchard"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Norman Bouchard."
+    ],
+    [
+      "agent",
+      "Thanks Mr. Bouchard, can I have your account number and order number?"
+    ],
+    [
+      "customer",
+      "Account ID: TMTP3SAM7W | Order ID: 2055009005"
+    ],
+    [
+      "action",
+      "Identity verification in progess ..."
+    ],
+    [
+      "agent",
+      "Thanks, and what is the status of shipping?"
+    ],
+    [
+      "customer",
+      "Order Received"
+    ],
+    [
+      "action",
+      "Shipping status of Order Received has been noted."
+    ],
+    [
+      "agent",
+      "Thanks, I've removed the item and refunded."
+    ],
+    [
+      "customer",
+      "Okay thank you, that is everything i needed help with today, have a great dat"
+    ],
+    [
+      "customer",
+      "day"
+    ],
+    [
+      "agent",
+      "What was the cost of the item?"
+    ],
+    [
+      "customer",
+      "$99"
+    ],
+    [
+      "action",
+      "A refund has been made for the amount of $$99."
+    ],
+    [
+      "agent",
+      "I just want to be sure the it's correct."
+    ],
+    [
+      "customer",
+      "Okay"
+    ],
+    [
+      "agent",
+      "Is there anything else I can help you with"
+    ],
+    [
+      "customer",
+      "that is everything i needed help with today"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i would like to cancel my shipping order",
+      "turn_count": 2,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay, can i please have your full name and ask why you would like to cancel?",
+      "turn_count": 3,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        79
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i ordered the wrong thing on accident",
+      "turn_count": 4,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "norman bouchard",
+      "turn_count": 5,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for norman bouchard.",
+      "turn_count": 6,
+      "targets": [
+        "manage",
+        "take_action",
+        "pull-up-account",
+        [
+          "norman bouchard"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thanks mr. bouchard, can i have your account number and order number?",
+      "turn_count": 7,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        86
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "account id: <account_id> and order id: <order_id>",
+      "turn_count": 8,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progess ...",
+      "turn_count": 9,
+      "targets": [
+        "manage",
+        "take_action",
+        "verify-identity",
+        [
+          "norman bouchard",
+          "tmtp3sam7w",
+          "2055009005"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thanks, and what is the status of shipping?",
+      "turn_count": 10,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        95
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order received",
+      "turn_count": 11,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "shipping status of order received has been noted.",
+      "turn_count": 12,
+      "targets": [
+        "manage",
+        "take_action",
+        "shipping-status",
+        [
+          "order received"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thanks, i've removed the item and refunded.",
+      "turn_count": 13,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        22
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay thank you, that is everything i needed help with today, have a great dat",
+      "turn_count": 14,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "day",
+      "turn_count": 15,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what was the cost of the item?",
+      "turn_count": 16,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        27
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "$<amount>",
+      "turn_count": 17,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a refund has been made for the amount of $$<amount>.",
+      "turn_count": 18,
+      "targets": [
+        "manage",
+        "take_action",
+        "offer-refund",
+        [
+          "99"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i just want to be sure the it's correct.",
+      "turn_count": 19,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        39
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay",
+      "turn_count": 20,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything else i can help you with",
+      "turn_count": 21,
+      "targets": [
+        "manage",
+        "retrieve_utterance",
+        null,
+        [],
+        90
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that is everything i needed help with today",
+      "turn_count": 22,
+      "targets": [
+        "manage",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

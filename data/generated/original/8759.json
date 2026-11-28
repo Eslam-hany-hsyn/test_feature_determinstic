@@ -1,0 +1,419 @@
+{
+  "convo_id": 8759,
+  "scenario": {
+    "personal": {
+      "customer_name": "joyce wu",
+      "email": "joycew37@email.com",
+      "member_level": "bronze",
+      "phone": "(317) 437-1970",
+      "username": "joycew37"
+    },
+    "order": {
+      "street_address": "2160 woodshore st",
+      "full_address": "2160 woodshore st  baltimore, tx 68873",
+      "city": "baltimore",
+      "num_products": "1",
+      "order_id": "0658648801",
+      "packaging": "yes",
+      "payment_method": "debit card",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'jacket', 'amount': 54, 'image_url': 'images/michael_kors-jacket.jpeg'}]",
+      "purchase_date": "2020-02-28",
+      "state": "tx",
+      "zip_code": "68873"
+    },
+    "product": {
+      "names": [
+        "michael_kors jacket"
+      ],
+      "amounts": [
+        54
+      ]
+    },
+    "flow": "product_defect",
+    "subflow": "return_size"
+  },
+  "original": [
+    [
+      "agent",
+      "Hi, thank you for shopping with us today! How can I help you?"
+    ],
+    [
+      "customer",
+      "Hi, I need to return an item due to it being the wrong size, thanks."
+    ],
+    [
+      "agent",
+      "Ok, I can help get that started for you! First, I will need your name, username, email address, and the order ID number please."
+    ],
+    [
+      "customer",
+      "Joyce Wu"
+    ],
+    [
+      "customer",
+      "Username: joycew37"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Joyce Wu."
+    ],
+    [
+      "customer",
+      "joycew37@email.com"
+    ],
+    [
+      "customer",
+      "Order ID: 0658648801"
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "agent",
+      "Thank you. Also, what is your membership level?"
+    ],
+    [
+      "customer",
+      "bronze"
+    ],
+    [
+      "action",
+      "Membership level of bronze has been noted."
+    ],
+    [
+      "agent",
+      "Was the purchase made within the last 30 days? If not, is it in the original packaging or do you still have the receipt?"
+    ],
+    [
+      "customer",
+      "No, not within 30 days but yes to the rest."
+    ],
+    [
+      "agent",
+      "Ok, perfect! Can I please have your address in order to create a shipping label?"
+    ],
+    [
+      "customer",
+      "2160 Woodshore St  Baltimore, TX 68873"
+    ],
+    [
+      "action",
+      "Details of 2160 Woodshore St Baltimore, TX 68873 have been entered."
+    ],
+    [
+      "agent",
+      "And would you like to return in store, by mail, or at a drop off center?"
+    ],
+    [
+      "customer",
+      "I can return in store"
+    ],
+    [
+      "action",
+      "Order has been updated with in store."
+    ],
+    [
+      "agent",
+      "Great! That order should be all set for you to return now. Is there anything else I can do for you today?"
+    ],
+    [
+      "customer",
+      "No, thank you for your help!"
+    ],
+    [
+      "agent",
+      "You're welcome, have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hi, thank you for shopping with us today! how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi, i need to return an item due to it being the wrong size, thanks.",
+      "turn_count": 2,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, i can help get that started for you! first, i will need your name, username, email address, and the order id number please.",
+      "turn_count": 3,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        36
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "joyce wu",
+      "turn_count": 4,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "username: <username>",
+      "turn_count": 5,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for joyce wu.",
+      "turn_count": 6,
+      "targets": [
+        "return_size",
+        "take_action",
+        "pull-up-account",
+        [
+          "joyce wu"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "<email>",
+      "turn_count": 7,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order id: <order_id>",
+      "turn_count": 8,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 9,
+      "targets": [
+        "return_size",
+        "take_action",
+        "validate-purchase",
+        [
+          "joycew37",
+          "joycew37@email.com",
+          "0658648801"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you. also, what is your membership level?",
+      "turn_count": 10,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        47
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "bronze",
+      "turn_count": 11,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "membership level of bronze has been noted.",
+      "turn_count": 12,
+      "targets": [
+        "return_size",
+        "take_action",
+        "membership",
+        [
+          "bronze"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "was the purchase made within the last 30 days? if not, is it in the original packaging or do you still have the receipt?",
+      "turn_count": 13,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        96
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no, not within 30 days but yes to the rest.",
+      "turn_count": 14,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, perfect! can i please have your address in order to create a shipping label?",
+      "turn_count": 15,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        2
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "<street_address>  baltimore, tx <zip_code>",
+      "turn_count": 16,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <street_address> baltimore, tx <zip_code> have been entered.",
+      "turn_count": 17,
+      "targets": [
+        "return_size",
+        "take_action",
+        "enter-details",
+        [
+          "2160 woodshore st baltimore, tx 68873"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "and would you like to return in store, by mail, or at a drop off center?",
+      "turn_count": 18,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        98
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i can return in store",
+      "turn_count": 19,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "order has been updated with in store.",
+      "turn_count": 20,
+      "targets": [
+        "return_size",
+        "take_action",
+        "update-order",
+        [
+          "by mail"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "great! that order should be all set for you to return now. is there anything else i can do for you today?",
+      "turn_count": 21,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        14
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no, thank you for your help!",
+      "turn_count": 22,
+      "targets": [
+        "return_size",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you're welcome, have a great day!",
+      "turn_count": 23,
+      "targets": [
+        "return_size",
+        "retrieve_utterance",
+        null,
+        [],
+        8
+      ]
+    }
+  ]
+}

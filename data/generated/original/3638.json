@@ -1,0 +1,336 @@
+{
+  "convo_id": 3638,
+  "scenario": {
+    "personal": {
+      "customer_name": "norman bouchard",
+      "member_level": "gold",
+      "phone": "(950) 792-4986",
+      "pin_number": "61638"
+    },
+    "order": {
+      "street_address": "8870 primrose ave",
+      "full_address": "8870 primrose ave  raleigh, mi 31116",
+      "city": "raleigh",
+      "state": "mi",
+      "zip_code": "31116"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "account_access",
+    "subflow": "reset_2fa"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello! Thank you for choosing AcmeBrands. How may I assist you?"
+    ],
+    [
+      "customer",
+      "I would like to review my history online"
+    ],
+    [
+      "customer",
+      "But I lost my phone to use for two factor authentication"
+    ],
+    [
+      "agent",
+      "I'll be glad to assist you with that1"
+    ],
+    [
+      "agent",
+      "May I please get your full name?"
+    ],
+    [
+      "customer",
+      "Norman Bouchard"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Norman Bouchard."
+    ],
+    [
+      "agent",
+      "Perfect, thank you Norman. May I get your email address so I can send you the reset code?"
+    ],
+    [
+      "customer",
+      "I do not have my email address with me right now"
+    ],
+    [
+      "agent",
+      "Oh, I see! In lieu of the email address, would you be able to provide your PIN number or the answer to your security question?"
+    ],
+    [
+      "customer",
+      "Pin Number: 61638"
+    ],
+    [
+      "action",
+      "Details of 61638 have been entered."
+    ],
+    [
+      "agent",
+      "Excellent, thank you. I will go ahead and send that reset code to the email address you have on file."
+    ],
+    [
+      "customer",
+      "Okay, thank you"
+    ],
+    [
+      "agent",
+      "In order to be safe, we recommend following some best practices for your security. I will send you a link to that email address with additional information."
+    ],
+    [
+      "action",
+      "A link will be sent."
+    ],
+    [
+      "agent",
+      "Is there anything more I may help you with today?"
+    ],
+    [
+      "customer",
+      "No that is everything, thank you again"
+    ],
+    [
+      "agent",
+      "Thank you so much for contacting AcmeBrands customer service. Goodbye!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello! thank you for choosing acmebrands. how may i assist you?",
+      "turn_count": 1,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        24
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i would like to review my history online",
+      "turn_count": 2,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "but i lost my phone to use for two factor authentication",
+      "turn_count": 3,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i'll be glad to assist you with that1",
+      "turn_count": 4,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        73
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "may i please get your full name?",
+      "turn_count": 5,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        69
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "norman bouchard",
+      "turn_count": 6,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for norman bouchard.",
+      "turn_count": 7,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "pull-up-account",
+        [
+          "norman bouchard"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "perfect, thank you norman. may i get your email address so i can send you the reset code?",
+      "turn_count": 8,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        59
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i do not have my email address with me right now",
+      "turn_count": 9,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "oh, i see! in lieu of the email address, would you be able to provide your pin number or the answer to your security question?",
+      "turn_count": 10,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        83
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "pin number: <pin_number>",
+      "turn_count": 11,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <pin_number> have been entered.",
+      "turn_count": 12,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "enter-details",
+        [
+          "61638"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "excellent, thank you. i will go ahead and send that reset code to the email address you have on file.",
+      "turn_count": 13,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        31
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay, thank you",
+      "turn_count": 14,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "in order to be safe, we recommend following some best practices for your security. i will send you a link to that email address with additional information.",
+      "turn_count": 15,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        29
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a link will be sent.",
+      "turn_count": 16,
+      "targets": [
+        "reset_2fa",
+        "take_action",
+        "send-link",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything more i may help you with today?",
+      "turn_count": 17,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no that is everything, thank you again",
+      "turn_count": 18,
+      "targets": [
+        "reset_2fa",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you so much for contacting acmebrands customer service. goodbye!",
+      "turn_count": 19,
+      "targets": [
+        "reset_2fa",
+        "retrieve_utterance",
+        null,
+        [],
+        93
+      ]
+    }
+  ]
+}

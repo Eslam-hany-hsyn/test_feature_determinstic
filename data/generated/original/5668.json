@@ -1,0 +1,316 @@
+{
+  "convo_id": 5668,
+  "scenario": {
+    "personal": {
+      "customer_name": "crystal minh",
+      "email": "crystalm074@email.com",
+      "member_level": "silver",
+      "phone": "(829) 214-2320",
+      "username": "crystalm074"
+    },
+    "order": {
+      "street_address": "8563 lexington ave",
+      "full_address": "8563 lexington ave  la fayette, mi 50204",
+      "city": "la fayette",
+      "num_products": "1",
+      "order_id": "5974111069",
+      "products": "[{'brand': 'tommy_hilfiger', 'product_type': 'boots', 'amount': 89, 'image_url': 'images/tommy_hilfiger-boots.jpeg'}]",
+      "state": "mi",
+      "zip_code": "50204"
+    },
+    "product": {
+      "names": [
+        "tommy_hilfiger boots"
+      ],
+      "amounts": [
+        89
+      ]
+    },
+    "flow": "purchase_dispute",
+    "subflow": "mistimed_billing_already_returned"
+  },
+  "original": [
+    [
+      "agent",
+      "Hi! How may I help?"
+    ],
+    [
+      "customer",
+      "Hi!"
+    ],
+    [
+      "customer",
+      "I was calling because I have already completed my return. However the charge on my billing statement has not been reversed"
+    ],
+    [
+      "agent",
+      "I see, may I have your full name, username, order ID and email to verify this?"
+    ],
+    [
+      "customer",
+      "Crystal Minh"
+    ],
+    [
+      "customer",
+      "Username: crystalm074"
+    ],
+    [
+      "customer",
+      "crystalm074@email.com"
+    ],
+    [
+      "customer",
+      "Order ID: 5974111069"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Crystal Minh."
+    ],
+    [
+      "agent",
+      "Thank you, one second."
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "agent",
+      "How long have you been waiting for the refund since the item went back?"
+    ],
+    [
+      "customer",
+      "Over a week"
+    ],
+    [
+      "action",
+      "Order has been updated with give credit ."
+    ],
+    [
+      "agent",
+      "It has been sent. Anything else I may help you with today?"
+    ],
+    [
+      "customer",
+      "That is all. Thank you"
+    ],
+    [
+      "agent",
+      "Have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hi! how may i help?",
+      "turn_count": 1,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        95
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi!",
+      "turn_count": 2,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was calling because i have already completed my return. however the charge on my billing statement has not been reversed",
+      "turn_count": 3,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i see, may i have your full name, username, order id and email to verify this?",
+      "turn_count": 4,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        68
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "crystal minh",
+      "turn_count": 5,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "username: <username>",
+      "turn_count": 6,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "<email>",
+      "turn_count": 7,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order id: <order_id>",
+      "turn_count": 8,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for crystal minh.",
+      "turn_count": 9,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "take_action",
+        "pull-up-account",
+        [
+          "crystal minh"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, one second.",
+      "turn_count": 10,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        65
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 11,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "take_action",
+        "validate-purchase",
+        [
+          "crystalm074",
+          "crystalm074@email.com",
+          "5974111069"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "how long have you been waiting for the refund since the item went back?",
+      "turn_count": 12,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        52
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "over a week",
+      "turn_count": 13,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "order has been updated with give credit .",
+      "turn_count": 14,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "take_action",
+        "update-order",
+        [
+          "give credit"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "it has been sent. anything else i may help you with today?",
+      "turn_count": 15,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        48
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that is all. thank you",
+      "turn_count": 16,
+      "targets": [
+        "mistimed_billing_already_returned",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "have a great day!",
+      "turn_count": 17,
+      "targets": [
+        "mistimed_billing_already_returned",
+        "retrieve_utterance",
+        null,
+        [],
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "convo_id": 2771,
+  "scenario": {
+    "personal": {
+      "customer_name": "alessandro phoenix",
+      "member_level": "silver",
+      "phone": "(700) 143-3102"
+    },
+    "order": {
+      "street_address": "9983 1st ave",
+      "full_address": "9983 1st ave  newark, wa 61201",
+      "city": "newark",
+      "num_products": "3",
+      "products": "[{'brand': 'tommy_hilfiger', 'product_type': 'shirt', 'amount': 89, 'image_url': 'images/tommy_hilfiger-shirt.jpeg'}, {'brand': 'michael_kors', 'product_type': 'boots', 'amount': 74, 'image_url': 'images/michael_kors-boots.jpeg'}, {'brand': 'tommy_hilfiger', 'product_type': 'jeans', 'amount': 59, 'image_url': 'images/tommy_hilfiger-jeans.jpeg'}]",
+      "state": "wa",
+      "zip_code": "61201"
+    },
+    "product": {
+      "names": [
+        "tommy_hilfiger shirt",
+        "michael_kors boots",
+        "tommy_hilfiger jeans"
+      ],
+      "amounts": [
+        89,
+        74,
+        59
+      ]
+    },
+    "flow": "storewide_query",
+    "subflow": "pricing_4"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, how can i help you today"
+    ],
+    [
+      "customer",
+      "Hi, I'd like to know if what I currently have in my cart would qualify for your free shipping?"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search pricing"
+    ],
+    [
+      "customer",
+      "It's a TommyHilfiger shirt for $89?"
+    ],
+    [
+      "customer",
+      "boots for $74 and jeans for 59"
+    ],
+    [
+      "agent",
+      "Yeah it does! As long as the order is over $25 you qualify for free shipping of five business days."
+    ],
+    [
+      "customer",
+      "Oh man that's awesome! I'm so used to it being more, you guys rule"
+    ],
+    [
+      "agent",
+      "Thank you,  is there anything else i can help you with today?"
+    ],
+    [
+      "customer",
+      "I think that's all thank you!"
+    ],
+    [
+      "agent",
+      "No problem, have a nice day"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, how can i help you today",
+      "turn_count": 1,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi, i'd like to know if what i currently have in my cart would qualify for your free shipping?",
+      "turn_count": 2,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 3,
+      "targets": [
+        "pricing",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search pricing",
+      "turn_count": 4,
+      "targets": [
+        "pricing",
+        "take_action",
+        "search-pricing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it's a tommyhilfiger shirt for $<amount>?",
+      "turn_count": 5,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "boots for $<amount> and jeans for <amount>",
+      "turn_count": 6,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "yeah it does! as long as the order is over $25 you qualify for free shipping of five business days.",
+      "turn_count": 7,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        57
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh man that's awesome! i'm so used to it being more, you guys rule",
+      "turn_count": 8,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you,  is there anything else i can help you with today?",
+      "turn_count": 9,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        27
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i think that's all thank you!",
+      "turn_count": 10,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "no problem, have a nice day",
+      "turn_count": 11,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    }
+  ]
+}

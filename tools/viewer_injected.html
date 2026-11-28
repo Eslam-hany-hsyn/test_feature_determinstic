@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Golden Lens · Injected Review</title>
+<style>
+:root{--bg:#090e19;--panel:#101827;--panel2:#162135;--panel3:#1c2a42;--stroke:#29364a;--text:#e8edf6;--muted:#98a6ba;--muted2:#6d7c93;--accent:#8c9eff;--accent-bg:rgba(138,158,255,.15);--green:#51d1ac;--greenbg:rgba(66,200,158,.13);--yellow:#f4bf62;--yellowbg:rgba(242,180,77,.13);--red:#f58b91;--redbg:rgba(245,139,145,.12);--blue:#81bdf2;--bluebg:rgba(91,165,237,.12);--shadow:0 16px 60px rgba(0,0,0,.24);--radius:18px}
+:root.light{--bg:#f3f6fb;--panel:#fff;--panel2:#f8faff;--panel3:#edf2fa;--stroke:#dde4ef;--text:#19243a;--muted:#59687d;--muted2:#8391a3;--accent:#5664d4;--accent-bg:rgba(86,100,212,.11);--green:#147f62;--greenbg:#ecf9f4;--yellow:#a26a19;--yellowbg:#fff8e9;--red:#c44655;--redbg:#fff2f3;--blue:#326fb4;--bluebg:#edf6ff;--shadow:0 12px 38px rgba(31,51,77,.09)}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}::selection{background:var(--accent-bg)}a{color:var(--accent)}
+.shell{width:min(1550px,100%);margin:auto;padding:24px 26px 34px}.topbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px;margin-right:auto}.brand-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#8c9eff,#6ccaca);color:#0b1120;font-size:21px;font-weight:950;box-shadow:0 8px 26px rgba(128,151,242,.18)}.brand h1{font-size:22px;line-height:1.1;letter-spacing:-.5px;margin:0}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{background:var(--panel);color:var(--text);border:1px solid var(--stroke);border-radius:11px;padding:9px 14px;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;transition:border-color .2s,background .2s}.btn:hover{border-color:var(--accent);background:var(--panel2)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#0c1022;font-weight:750}.light .btn.primary{color:white}.btn.sm{padding:6px 10px;font-size:12px}.btn.icon{padding:9px 12px}.hint{color:var(--muted);font-size:12px}.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--stroke);border-radius:15px;padding:16px 18px;min-height:98px;position:relative;overflow:hidden}.stat:before{content:'';position:absolute;top:14px;left:0;width:3px;height:46px;border-radius:3px;background:var(--color,var(--accent))}.stat .label{color:var(--muted);font-size:12px}.stat .num{font-size:28px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;margin-top:4px;letter-spacing:-1px}.stat .foot{font-size:11px;color:var(--muted2)}
+.workspace{display:grid;grid-template-columns:330px minmax(0,1fr);gap:17px;align-items:start}.sidebar,.detail{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:hidden}.sidebar{position:sticky;top:18px;display:flex;flex-direction:column;height:calc(100vh - 235px);min-height:520px;max-height:990px}.sidebar .shead{padding:17px 15px 14px;border-bottom:1px solid var(--stroke);display:grid;gap:11px}.side-title{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800}.count{border-radius:9px;background:var(--panel3);color:var(--muted);padding:1px 8px;font-weight:600;font-size:12px}.search{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--stroke);border-radius:10px;padding:0 11px}.search svg{color:var(--muted);flex:none}.search input{width:100%;min-width:0;min-height:42px;color:var(--text);background:none;border:0;outline:none}.search input::placeholder{color:var(--muted2)}.segments{display:flex;background:var(--bg);border:1px solid var(--stroke);border-radius:11px;padding:4px;gap:3px}.segments button{flex:1;border:0;border-radius:8px;background:none;color:var(--muted);padding:7px 5px;font-size:12px;font-weight:650}.segments button.active{background:var(--panel3);color:var(--text)}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters select{min-width:0;max-width:100%;color:var(--text);background:var(--panel2);border:1px solid var(--stroke);border-radius:8px;padding:8px;cursor:pointer}.case-list{overflow:auto;padding:8px;flex:1;scrollbar-width:thin;scrollbar-color:var(--stroke) transparent}.case{width:100%;border:1px solid transparent;border-radius:12px;padding:11px 12px;text-align:left;color:inherit;background:transparent;margin-bottom:5px;display:block}.case:hover{background:var(--panel2)}.case.selected{background:var(--accent-bg);border-color:rgba(150,163,255,.38)}.case .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}.case .id{font-size:15px;font-weight:800;direction:ltr;letter-spacing:.4px}.case .desc{font-size:11px;color:var(--muted);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}.pill.new{background:var(--greenbg);color:var(--green)}.pill.pre{background:var(--bluebg);color:var(--blue)}.pill.skip{background:var(--yellowbg);color:var(--yellow)}.pill.warn{background:var(--redbg);color:var(--red)}.pill.neutral{background:var(--panel3);color:var(--muted)}.case .footline{display:flex;align-items:center;gap:7px;margin-top:9px;color:var(--muted2);font-size:11px}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--muted2)}.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red)}.sidebar-bottom{border-top:1px solid var(--stroke);padding:11px 14px;color:var(--muted2);font-size:11px;display:flex;justify-content:space-between;gap:8px}
+.detail{min-height:calc(100vh - 235px)}.dhead{padding:22px 24px 16px;border-bottom:1px solid var(--stroke)}.eyebrow{color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:1.4px;font-size:10px;direction:ltr;text-align:left}.drow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0}.drow h2{margin:0;font-size:26px;line-height:1.2;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-.4px}.dsub{color:var(--muted);font-size:12px;margin:0}.dhead .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tabs{padding:0 20px;border-bottom:1px solid var(--stroke);display:flex;gap:9px;overflow-x:auto}.tabs button{border:0;background:none;color:var(--muted);padding:13px 10px;border-bottom:2px solid transparent;white-space:nowrap;font-size:13px}.tabs button.active{color:var(--accent);border-color:var(--accent);font-weight:800}.body{padding:24px;min-height:550px}.section-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.section-header h3{font-size:15px;margin:0}.small{font-size:12px;color:var(--muted)}.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}.mini{border:1px solid var(--stroke);background:var(--panel2);border-radius:11px;padding:12px;min-width:0}.mini .k{color:var(--muted);font-size:11px}.mini .v{font-weight:750;margin-top:5px;font-size:14px;overflow-wrap:anywhere}.mini .v.en{direction:ltr;text-align:left}
+.chat{display:flex;flex-direction:column;gap:16px;direction:ltr;padding:4px 0 26px}.turn{display:flex;flex-direction:column;gap:5px;max-width:85%;width:fit-content;min-width:165px;position:relative}.turn.agent{align-self:flex-start}.turn.customer{align-self:flex-end}.turn.action{align-self:center;max-width:88%;width:88%;align-items:center}.turn .tagline{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;direction:ltr;padding:0 6px}.turn .bubble{border:1px solid var(--stroke);border-radius:15px;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;color:var(--text);line-height:1.8;font-size:13px}.turn.agent .bubble{background:var(--panel2);border-top-left-radius:4px}.turn.customer .bubble{background:var(--accent-bg);border:1px solid rgba(145,152,248,.3);border-top-right-radius:4px}.turn.action .bubble{background:transparent;border:1px dashed var(--stroke);color:var(--muted);font-size:12px;text-align:center;width:100%;border-radius:12px}.turn.flag .bubble{border:2px solid var(--yellow);box-shadow:0 0 0 4px var(--yellowbg)}.turn.flag .tagline{color:var(--yellow);font-weight:700}.turn.simulated .bubble{border:2px dashed var(--blue);box-shadow:0 0 0 3px var(--bluebg)}.turn.simulated .tagline{color:var(--blue);font-weight:700}.turn .violation-note{width:100%;background:var(--yellowbg);color:var(--text);border-left:3px solid var(--yellow);padding:10px 12px;border-radius:7px;font-size:12px;direction:ltr;text-align:left}.flag-icon{background:var(--yellowbg);color:var(--yellow);padding:1px 7px;border-radius:6px;font-size:10px}.notice{padding:13px 15px;border-radius:11px;background:var(--accent-bg);border:1px solid rgba(137,149,248,.25);color:var(--text);font-size:12px;margin-bottom:18px}.notice.warn{background:var(--yellowbg);border-color:rgba(240,180,80,.3)}.notice.success{background:var(--greenbg);border-color:rgba(68,210,170,.2)}.panel-block{border:1px solid var(--stroke);background:var(--panel2);border-radius:13px;padding:17px 19px;margin-bottom:16px}.panel-block h3{font-size:14px;margin:0 0 10px}.panel-block p{margin:0;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}.en-text{direction:ltr;text-align:left;unicode-bidi:plaintext}.verdict{font-size:26px;font-weight:850;color:var(--red);letter-spacing:1px}.violrow{margin:12px 0;padding:13px 15px;background:var(--panel2);border:1px solid var(--stroke);border-left:3px solid var(--yellow);border-radius:10px}.violrow p{margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.kv-row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--stroke);font-size:13px}.kv-row:last-child{border:0}.kv-key{color:var(--muted)}.kv-val{font-weight:650;overflow-wrap:anywhere;max-width:70%;direction:ltr;text-align:left}.steps{display:grid;gap:10px}.sop-step{background:var(--panel2);border:1px solid var(--stroke);border-radius:12px;padding:14px}.sop-step .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}.sop-step .number{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:var(--panel3);color:var(--muted);font-size:11px;font-weight:800}.sop-step p{margin:0 0 7px}.sop-step ul{margin:4px 22px 0;padding:0}.sop-step li{margin:4px 0}.json-view{background:var(--bg);border:1px solid var(--stroke);border-radius:12px;padding:16px;overflow:auto;max-height:740px;direction:ltr;text-align:left;color:var(--text);font:12px/1.7 Consolas,Monaco,monospace;white-space:pre;tab-size:2}.review-panel{background:var(--panel2);border:1px solid var(--stroke);border-radius:13px;padding:16px;margin-top:21px}.review-panel h3{font-size:14px;margin:0 0 12px}.review-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.decision{border-radius:9px;border:1px solid var(--stroke);padding:8px 12px;color:var(--muted);background:var(--panel)}.decision.active{border-color:var(--accent);background:var(--accent-bg);color:var(--text);font-weight:800}.review-panel textarea{width:100%;height:90px;resize:vertical;border:1px solid var(--stroke);background:var(--panel);color:var(--text);border-radius:11px;padding:12px;line-height:1.7;outline:none}.review-panel textarea:focus{border-color:var(--accent)}.review-panel .help{font-size:11px;color:var(--muted2);margin-top:6px}.empty{padding:80px 25px;text-align:center;color:var(--muted)}.empty-icon{font-size:38px;margin-bottom:8px}.empty h3{color:var(--text);margin:0 0 7px;font-size:17px}.empty p{margin:0 auto 16px;max-width:520px}.drop-overlay{display:none;position:fixed;inset:10px;z-index:200;align-items:center;justify-content:center;background:rgba(13,23,43,.86);border:3px dashed var(--accent);border-radius:20px;backdrop-filter:blur(7px);font-size:28px;font-weight:800;text-align:center;pointer-events:none}.drop-overlay.show{display:flex}.toast{position:fixed;bottom:25px;left:24px;background:var(--panel3);border:1px solid var(--stroke);border-radius:12px;padding:13px 18px;box-shadow:var(--shadow);z-index:300;max-width:calc(100% - 45px);opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.footer{font-size:11px;color:var(--muted2);margin:18px 0 0;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1000px){.shell{padding:16px}.workspace{grid-template-columns:270px minmax(0,1fr);gap:10px}.sidebar{height:calc(100vh - 220px)}.body{padding:16px}.dhead{padding:18px}.meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.topbar{gap:12px}.brand{width:100%}.toolbar{width:100%}.toolbar .btn{flex:1}.hero{grid-template-columns:repeat(2,1fr)}.workspace{display:flex;flex-direction:column}.sidebar{height:350px;min-height:350px;max-height:400px;width:100%;position:static}.detail{width:100%;min-height:500px}.body{padding:13px}.turn{max-width:94%}.meta-grid{grid-template-columns:repeat(2,1fr)}.drow h2{font-size:23px}.tabs{padding:0 10px}.case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.case .row1{flex-wrap:wrap}.case .desc{max-width:100%}}
+@media(max-width:420px){.case-list{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat .num{font-size:24px}}
+@media print{body{background:#fff;color:#111}.shell{width:100%;padding:0}.topbar,.hero,.sidebar,.tabs,.dhead .actions,.review-panel,.footer{display:none!important}.workspace{display:block}.detail{border:0;box-shadow:none}.body{padding:5px}.turn .bubble{color:#111;border-color:#999}.dhead{border:0}}
+</style>
+</head>
+<body>
+<div id="dropOverlay" class="drop-overlay">Drop JSONL or JSON folder/files here to load</div>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">GL</div>
+      <div><h1>Golden Lens · Injected Review</h1><small>Visual Reviewer for Golden Dataset Injections · Works Offline</small></div>
+    </div>
+    <div class="toolbar">
+      <label class="btn primary" role="button" tabindex="0" for="folderPicker">📁 Select Folder</label>
+      <input id="folderPicker" type="file" webkitdirectory directory multiple hidden />
+      <label class="btn" role="button" tabindex="0" for="filePicker">＋ Upload JSONL / JSON</label>
+      <input id="filePicker" type="file" accept=".jsonl,.json,.txt,application/json" multiple hidden />
+      <button class="btn" id="exportBtn" title="Export review decisions and notes to CSV">↓ Export Review CSV</button>
+      <button class="btn" id="clearBtn" title="Unload currently displayed records">🗑 Clear List</button>
+      <button class="btn icon" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">☼</button>
+    </div>
+  </header>
+  <section class="hero" id="stats" aria-label="Data Summary"></section>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="shead">
+        <div class="side-title"><span>Conversation Records</span><span id="shownCount" class="count">0</span></div>
+        <label class="search">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="searchBox" type="search" placeholder="Search by ID or conversation content..." aria-label="Search records" />
+        </label>
+        <div class="segments" role="tablist" aria-label="Record Type">
+          <button type="button" data-kind="all" class="active">All</button>
+          <button type="button" data-kind="golden">Golden</button>
+          <button type="button" data-kind="skipped">Skipped</button>
+        </div>
+        <div class="filters">
+          <select id="typeFilter" aria-label="Golden Record Type"><option value="all">All Types</option><option value="new">New Injection</option><option value="pre">Pre-existing Defect</option></select>
+          <select id="scenarioFilter" aria-label="Scenario / Rule">
+            <option value="all">All Scenarios</option>
+            <option value="SCN-001">SCN-001 (Wrong Tool)</option>
+            <option value="SCN-002">SCN-002 (Incorrect Params)</option>
+            <option value="SCN-003">SCN-003 (Skipped Action)</option>
+            <option value="SCN-004">SCN-004 (Spurious Action)</option>
+            <option value="SCN-005">SCN-005 (Action Loop)</option>
+            <option value="SCN-006">SCN-006 (Incomplete Call)</option>
+            <option value="SCN-007">SCN-007 (Premature Exec)</option>
+            <option value="SCN-008">SCN-008 (Result Mishandling)</option>
+          </select>
+          <select id="reviewFilter" aria-label="Review Decision"><option value="all">All Review Decisions</option><option value="unreviewed">Unreviewed</option><option value="approved">Approved</option><option value="attention">Needs Attention</option><option value="rejected">Rejected</option></select>
+          <select id="sortFilter" aria-label="Sort Order"><option value="file">File Order</option><option value="id">Sort by ID</option><option value="new-first">New Injections First</option></select>
+        </div>
+      </div>
+      <div id="caseList" class="case-list" role="listbox" aria-label="Conversations"></div>
+      <div class="sidebar-bottom"><span id="recordCount">—</span><span>↑↓ Navigate · / Search</span></div>
+    </aside>
+    <main class="detail" id="detail" aria-live="polite"></main>
+  </div>
+  <p class="footer">Files are read locally in the browser. Review decisions and notes are saved in this browser only and can be exported as CSV. &nbsp;·&nbsp; Schema compliance does not guarantee semantic correctness.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="embeddedData">{"golden":[],"skipped":[]}</script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shorten = (text,n=100) => { const t=String(text??'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t; };
+const kinds = {new:'New Injection',pre:'Pre-existing Defect',skip:'Skipped'};
+const decisions = {unreviewed:'Unreviewed',approved:'Approved',attention:'Needs Attention',rejected:'Rejected'};
+const decisionIcons = {approved:'✓',attention:'!',rejected:'×',unreviewed:'·'};
+const embedded = JSON.parse($('embeddedData').textContent);
+
+let dataset = [];
+let selectedKey = null;
+let currentTab = 'conversation';
+let kindFilter = 'all';
+let reviews = {};
+const storageKey = 'golden-lens-review-v1';
+try { reviews = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { reviews = {}; }
+
+const state = {search:'',type:'all',scenario:'all',review:'all',sort:'file'};
+const keyOf = (r) => `${r.__kind}:${r.conversation_id}`;
+const reviewOf = (r) => reviews[keyOf(r)] || {decision:'unreviewed',notes:''};
+
+function inferKind(r) {
+  if (r && Array.isArray(r.injected_conversation) && r.injection_metadata) return 'golden';
+  if (r && ('reason' in r || r.status === 'skipped') && ('conversation_id' in r || r.injection_metadata?.conversation_id)) return 'skipped';
+  return null;
+}
+
+function normalizeRecord(r) {
+  if (!r || typeof r !== 'object') return null;
+  const kind = inferKind(r);
+  if (!kind) return null;
+  const conversation_id = r.conversation_id ?? r.injection_metadata?.conversation_id ?? r.convo_id;
+  return {
+    ...r,
+    conversation_id,
+    __kind: kind
+  };
+}
+
+function addRecords(rows) {
+  let count = 0, replaced = 0, unrecognized = 0;
+  const pos = new Map(dataset.map((x, i) => [keyOf(x), i]));
+  for (const row of rows) {
+    const obj = normalizeRecord(row);
+    if (!obj || obj.conversation_id === undefined) { unrecognized++; continue; }
+    const key = keyOf(obj);
+    if (pos.has(key)) {
+      dataset[pos.get(key)] = obj;
+      replaced++;
+    } else {
+      pos.set(key, dataset.length);
+      dataset.push(obj);
+      count++;
+    }
+  }
+  return {count, replaced, unrecognized};
+}
+
+addRecords([...(embedded.golden || []), ...(embedded.skipped || [])]);
+
+function typeOf(r) {
+  if (r.__kind === 'skipped') return 'skip';
+  return r.injection_metadata?.already_defective ? 'pre' : 'new';
+}
+
+function scenarioOf(r) {
+  return r.injection_metadata?.scenario_id || r.sampled_params?.scenario_id || '—';
+}
+
+function ruleOf(r) {
+  return r.injection_metadata?.target_rule || r.sampled_params?.target_rule || '—';
+}
+
+function scenarioLabelOf(r) {
+  const s = scenarioOf(r);
+  if (s !== '—') return s;
+  return phaseOf(r);
+}
+
+function phaseOf(r) {
+  return r.__kind === 'skipped' ? (r.sampled_params?.target_dialogue_phase || 'auto') : (r.injection_metadata?.target_dialogue_phase || '—');
+}
+
+function searchable(r) {
+  if (r.__index) return r.__index;
+  const m = r.injection_metadata || {};
+  const sp = r.sampled_params || {};
+  const evalReasons = Object.values(r.judge_evaluations || {}).map(e => e.overall_reasoning);
+  const tokens = [
+    r.conversation_id,
+    r.target_judge,
+    r.reason,
+    m.scope,
+    m.scenario_id,
+    m.scenario_type,
+    m.target_rule,
+    m.error_category,
+    m.target_dialogue_phase,
+    sp.scenario_id,
+    sp.target_rule,
+    ...evalReasons,
+    ...(r.injected_conversation || []).map(t => t.content)
+  ].filter(Boolean);
+  r.__index = tokens.join(' ').toLowerCase();
+  return r.__index;
+}
+
+function filtered() {
+  const q = state.search.trim().toLowerCase();
+  const arr = dataset.filter(r => {
+    if (kindFilter !== 'all' && r.__kind !== kindFilter) return false;
+    if (state.type !== 'all' && typeOf(r) !== state.type) return false;
+    if (state.scenario !== 'all') {
+      const sc = scenarioOf(r);
+      const rl = ruleOf(r);
+      const ph = phaseOf(r);
+      if (sc !== state.scenario && !rl.includes(state.scenario) && ph !== state.scenario) return false;
+    }
+    if (state.review !== 'all' && (reviewOf(r).decision || 'unreviewed') !== state.review) return false;
+    if (q && !searchable(r).includes(q)) return false;
+    return true;
+  });
+  if (state.sort === 'id') {
+    arr.sort((a, b) => String(a.conversation_id).localeCompare(String(b.conversation_id), undefined, {numeric: true}));
+  }
+  if (state.sort === 'new-first') {
+    arr.sort((a, b) => ({new:0, pre:1, skip:2}[typeOf(a)] - ({new:0, pre:1, skip:2}[typeOf(b)])));
+  }
+  return arr;
+}
+
+function renderStats() {
+  const gs = dataset.filter(r => r.__kind === 'golden');
+  const ss = dataset.filter(r => r.__kind === 'skipped');
+  const n = gs.filter(r => !r.injection_metadata?.already_defective).length;
+  const p = gs.length - n;
+
+  const cards = [
+    ['Total Records', dataset.length, 'Golden + Skipped', 'var(--accent)'],
+    ['Golden Records', gs.length, `${n} new injections · ${p} pre-existing defects`, 'var(--green)'],
+    ['New Injections', n, 'modified conversations', 'var(--blue)'],
+    ['Skipped Cases', ss.length, 'excluded from generation', 'var(--yellow)']
+  ];
+
+  $('stats').innerHTML = cards.map(x => `
+    <div class="stat" style="--color:${x[3]}">
+      <div class="label">${esc(x[0])}</div>
+      <div class="num">${x[1]}</div>
+      <div class="foot">${esc(x[2])}</div>
+    </div>
+  `).join('');
+}
+
+function renderList() {
+  const rows = filtered();
+  $('shownCount').textContent = `${rows.length} / ${dataset.length}`;
+  $('recordCount').textContent = `${dataset.length} local records`;
+
+  for (const button of document.querySelectorAll('[data-kind]')) {
+    button.classList.toggle('active', button.dataset.kind === kindFilter);
+    button.setAttribute('aria-selected', String(button.dataset.kind === kindFilter));
+  }
+
+  if (!rows.length) {
+    $('caseList').innerHTML = '<div class="empty" style="padding:45px 12px"><div class="empty-icon">⌕</div><h3>No matching records found</h3><p>Try adjusting your search query or filters.</p></div>';
+    return;
+  }
+
+  $('caseList').innerHTML = rows.map(r => {
+    const ty = typeOf(r);
+    const rev = reviewOf(r);
+    const id = esc(r.conversation_id);
+    const m = r.injection_metadata || {};
+    const evalJudge = r.judge_evaluations?.action_accuracy || r.judge_evaluations?.task_closure || Object.values(r.judge_evaluations || {})[0];
+    const hint = r.__kind === 'skipped' ? r.reason : (evalJudge?.overall_reasoning || r.injected_conversation?.find(t => t.speaker === 'CUSTOMER')?.content);
+    const label = scenarioLabelOf(r);
+    const extraFlag = m.extra_turns_added ? ' <span title="Extra turns simulated" style="color:var(--blue)">+Turns</span>' : '';
+    return `
+      <button class="case ${keyOf(r) === selectedKey ? 'selected' : ''}" role="option" aria-selected="${keyOf(r) === selectedKey}" data-key="${esc(keyOf(r))}" title="${esc(shorten(hint, 300))}">
+        <span class="row1">
+          <span class="id">#${id}</span>
+          <span class="pill ${ty}">${esc(kinds[ty])}</span>
+        </span>
+        <div class="desc">${esc(shorten(hint, 90))}</div>
+        <div class="footline">
+          <span>${esc(label.toUpperCase())}${extraFlag}</span>
+          <span class="dot"></span>
+          <span>${rev.decision === 'unreviewed' ? 'Unreviewed' : esc(decisions[rev.decision])}</span>
+          ${rev.decision === 'approved' ? '<span class="dot green"></span>' : rev.decision === 'rejected' ? '<span class="dot red"></span>' : rev.decision === 'attention' ? '<span class="dot yellow"></span>' : ''}
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  for (const el of $('caseList').querySelectorAll('[data-key]')) {
+    el.addEventListener('click', () => select(el.dataset.key));
+  }
+}
+
+function render() {
+  renderStats();
+  renderList();
+  renderDetail();
+}
+
+function select(key) {
+  selectedKey = key;
+  const r = dataset.find(x => keyOf(x) === key);
+  currentTab = r?.__kind === 'skipped' ? 'reason' : 'conversation';
+  renderList();
+  renderDetail();
+}
+
+function tabButton(id, label) {
+  return `<button data-tab="${id}" class="${currentTab === id ? 'active' : ''}" role="tab" aria-selected="${currentTab === id}">${label}</button>`;
+}
+
+function metaSummary(r) {
+  const m = r.injection_metadata || {};
+  const sc = scenarioOf(r);
+  const rl = ruleOf(r);
+  const extraTurns = m.extra_turns_added
+    ? `Yes (${(m.added_turn_ids || []).join(', ') || '—'})`
+    : 'No';
+  return `
+    <div class="meta-grid">
+      <div class="mini"><div class="k">Scenario</div><div class="v en">${esc(sc)}${m.error_category ? ` · ${esc(m.error_category)}` : ''}</div></div>
+      <div class="mini"><div class="k">Target Rule</div><div class="v en" title="${esc(rl)}">${esc(rl)}</div></div>
+      <div class="mini"><div class="k">Target Turns</div><div class="v en">${esc((m.injected_turn_indices || []).join(', ') || '—')}</div></div>
+      <div class="mini"><div class="k">Extra Turns</div><div class="v en">${esc(extraTurns)}</div></div>
+    </div>
+  `;
+}
+
+function renderDetail() {
+  const r = dataset.find(x => keyOf(x) === selectedKey);
+  if (!r) {
+    $('detail').innerHTML = '<div class="empty"><div class="empty-icon">◈</div><h3>Start Reviewing Records</h3><p>Select a record from the list, or upload JSONL / JSON files from your device.</p></div>';
+    return;
+  }
+
+  const ty = typeOf(r);
+  const rev = reviewOf(r);
+  const title = r.__kind === 'golden' ? 'Golden Record' : 'Skipped Case';
+  const tabs = r.__kind === 'golden'
+    ? [['conversation','Conversation'],['judge','Judge Evaluation'],['metadata','Metadata'],['raw','Raw JSON']]
+    : [['reason','Skip Reason'],['sop','SOP Procedures'],['raw','Raw JSON']];
+
+  if (!tabs.some(t => t[0] === currentTab)) currentTab = tabs[0][0];
+
+  let content = '';
+  if (currentTab === 'conversation') content = conversationView(r);
+  else if (currentTab === 'judge') content = judgeView(r);
+  else if (currentTab === 'metadata') content = metadataView(r);
+  else if (currentTab === 'reason') content = reasonView(r);
+  else if (currentTab === 'sop') content = sopView(r);
+  else if (currentTab === 'raw') content = `<div class="section-header"><h3>Raw Record JSON</h3><button class="btn sm" id="copyJson">Copy JSON</button></div><pre class="json-view" id="rawJson"></pre>`;
+
+  $('detail').innerHTML = `
+    <header class="dhead">
+      <div class="eyebrow">${esc(title)} · Action Accuracy</div>
+      <div class="drow">
+        <h2>#${esc(r.conversation_id)}</h2>
+        <span class="pill ${ty}">${esc(kinds[ty])}</span>
+        ${scenarioOf(r) !== '—' ? `<span class="pill neutral">${esc(scenarioOf(r))}</span>` : ''}
+        ${ruleOf(r) !== '—' ? `<span class="pill neutral" style="max-width:240px;overflow:hidden;text-overflow:ellipsis" title="${esc(ruleOf(r))}">${esc(ruleOf(r))}</span>` : ''}
+        ${scenarioOf(r) === '—' && ruleOf(r) === '—' ? `<span class="pill neutral">${esc(phaseOf(r).toUpperCase())}</span>` : ''}
+        ${rev.decision !== 'unreviewed' ? `<span class="pill ${rev.decision === 'approved' ? 'new' : rev.decision === 'rejected' ? 'warn' : 'skip'}">${esc(decisions[rev.decision])}</span>` : ''}
+      </div>
+      <p class="dsub">${r.__kind === 'golden' ? 'Conversation, metadata, and judge evaluation as reported in the file' : 'Skip reason and SOP as reported in the file'}</p>
+      <div class="actions">
+        <button class="btn sm" id="copyId">Copy ID</button>
+        <button class="btn sm" id="prevCase">Prev</button>
+        <button class="btn sm" id="nextCase">Next</button>
+      </div>
+    </header>
+    <nav class="tabs" role="tablist">${tabs.map(t => tabButton(t[0], t[1])).join('')}</nav>
+    <div class="body">${content}${reviewView(r)}</div>
+  `;
+
+  if (currentTab === 'raw') {
+    $('rawJson').textContent = JSON.stringify(stripInternal(r), null, 2);
+    $('copyJson').addEventListener('click', () => copy(JSON.stringify(stripInternal(r), null, 2)));
+  }
+
+  $('copyId').addEventListener('click', () => copy(String(r.conversation_id)));
+  $('prevCase').addEventListener('click', () => move(-1));
+  $('nextCase').addEventListener('click', () => move(1));
+
+  for (const el of $('detail').querySelectorAll('[data-tab]')) {
+    el.addEventListener('click', () => { currentTab = el.dataset.tab; renderDetail(); });
+  }
+  for (const el of $('detail').querySelectorAll('[data-decision]')) {
+    el.addEventListener('click', () => {
+      storeReview(r, {...reviewOf(r), decision: el.dataset.decision});
+      renderList();
+      renderDetail();
+    });
+  }
+  let note = $('reviewNotes');
+  if (note) {
+    note.addEventListener('input', () => {
+      storeReview(r, {...reviewOf(r), notes: note.value});
+    });
+  }
+}
+
+function conversationView(r) {
+  const m = r.injection_metadata || {};
+  const idx = new Set(m.injected_turn_indices || []);
+  const addedIdx = new Set(m.added_turn_ids || []);
+  const evals = Object.values(r.judge_evaluations || {});
+  const violations = evals.flatMap(x => x.violations || []);
+  const byId = new Map();
+
+  for (const v of violations) {
+    if (!byId.has(v.turn_id)) byId.set(v.turn_id, []);
+    byId.get(v.turn_id).push(v.explanation || '');
+  }
+
+  const pre = !!m.already_defective;
+  let out = `
+    <div class="notice ${pre ? '' : 'warn'}">
+      ${pre
+        ? '<strong>Pre-existing defect:</strong> No new injections per metadata. Highlighted turns indicate pre-existing defect locations.'
+        : '<strong>Injected Scenario:</strong> Highlighted turns indicate defect points or simulated scenario turns recorded in metadata.'
+      }
+    </div>
+    ${metaSummary(r)}
+    <div class="section-header"><h3>Conversation · ${(r.injected_conversation || []).length} Turns</h3><span class="small">Customer · Agent · Action</span></div>
+    <div class="chat">
+  `;
+
+  for (const turn of r.injected_conversation || []) {
+    const speaker = String(turn.speaker || '').toLowerCase();
+    const role = ['customer', 'agent', 'action'].includes(speaker) ? speaker : 'agent';
+    const highlight = idx.has(turn.turn_id);
+    const isAdded = addedIdx.has(turn.turn_id);
+    let badges = '';
+    if (highlight) {
+      badges += `<span class="flag-icon">${pre ? 'Pre-existing defect' : 'Injection point'}</span>`;
+    }
+    if (isAdded) {
+      badges += `<span class="pill sm" style="background:var(--bluebg);color:var(--blue);border:1px solid rgba(129,189,242,.4);font-size:10px;padding:1px 6px">Simulated Turn</span>`;
+    }
+
+    out += `
+      <div class="turn ${role} ${highlight ? 'flag' : ''} ${isAdded ? 'simulated' : ''}" id="turn-${esc(turn.turn_id)}">
+        <div class="tagline"><span>#${esc(turn.turn_id)} · ${esc(turn.speaker)}</span>${badges}</div>
+        <div class="bubble" dir="auto">${esc(turn.content)}</div>
+        ${(byId.get(turn.turn_id) || []).map(ex => `
+          <div class="violation-note">
+            <strong>Recorded failure reason:</strong>
+            <span class="en-text" style="display:block;margin-top:5px">${esc(ex)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  out += '</div>';
+  return out;
+}
+
+function judgeView(r) {
+  const evaluations = r.judge_evaluations || {};
+  let s = '<div class="notice warn">The displayed verdict is from LLM outputs and is not an independent semantic verification.</div>';
+
+  for (const [name, j] of Object.entries(evaluations)) {
+    s += `
+      <div class="panel-block">
+        <div class="section-header"><h3>${esc(name)}</h3><span class="verdict">${esc(j.verdict || '—')}</span></div>
+        <p class="en-text">${esc(j.overall_reasoning || 'No explanation available')}</p>
+      </div>
+      <div class="section-header"><h3>Violations</h3><span class="count">${(j.violations || []).length}</span></div>
+    `;
+    for (const v of j.violations || []) {
+      s += `
+        <div class="violrow">
+          <span class="pill warn">Turn #${esc(v.turn_id)} · ${esc(v.speaker)}</span>
+          <p class="en-text">${esc(v.explanation)}</p>
+          <button class="btn sm" style="margin-top:9px" data-jump="${esc(v.turn_id)}">Jump to Turn in Conversation</button>
+        </div>
+      `;
+    }
+  }
+  return s;
+}
+
+function metadataView(r) {
+  const m = r.injection_metadata || {};
+  return `
+    <div class="section-header"><h3>Injection Metadata</h3><span class="small">Data as reported in the file</span></div>
+    ${Object.entries(m).map(([key, value]) => `
+      <div class="kv-row"><span class="kv-key" dir="ltr">${esc(key)}</span><span class="kv-val">${esc(typeof value === 'object' ? JSON.stringify(value) : String(value))}</span></div>
+    `).join('')}
+  `;
+}
+
+function reasonView(r) {
+  return `
+    <div class="notice warn">Skipped Case: The model did not return a Golden Record for this case. The skip reason is displayed as reported in the file.</div>
+    <div class="panel-block">
+      <h3>Skip Reason</h3>
+      <p class="en-text">${esc(r.reason || 'No reason available')}</p>
+    </div>
+    <div class="meta-grid">
+      <div class="mini"><div class="k">Target Judge</div><div class="v">${esc(r.target_judge || '—')}</div></div>
+      <div class="mini"><div class="k">Status</div><div class="v">${esc(r.status || '—')}</div></div>
+      <div class="mini"><div class="k">Scenario ID</div><div class="v">${esc(scenarioOf(r))}</div></div>
+    </div>
+    <div class="panel-block">
+      <h3>Sampled Parameters</h3>
+      ${Object.entries(r.sampled_params || {}).filter(([k]) => k !== 'sop_content').map(([k, v]) => `
+        <div class="kv-row"><span class="kv-key en-text">${esc(k)}</span><span class="kv-val">${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</span></div>
+      `).join('')}
+    </div>
+    <div class="notice">The current Skipped file does not contain the original conversation text, so the chat cannot be displayed here without the source file.</div>
+  `;
+}
+
+function sopView(r) {
+  const sop = r.sampled_params?.sop_content;
+  if (!sop) return '<div class="empty"><h3>No SOP found in this record</h3></div>';
+
+  let s = `<div class="section-header"><h3>SOP · Procedures & Instructions</h3><span class="small">As reported in the skip record</span></div>`;
+  if (Array.isArray(sop.instructions) && sop.instructions.length) {
+    s += `<div class="panel-block"><h3>Instructions</h3><ul class="en-text">${sop.instructions.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  }
+  const steps = sop.actions;
+  if (Array.isArray(steps)) {
+    s += '<div class="steps">';
+    steps.forEach((step, i) => {
+      s += `
+        <div class="sop-step">
+          <div class="head">
+            <span class="number">${i + 1}</span>
+            <strong class="en-text">${esc(step.button || 'Step')}</strong>
+            <span class="pill neutral">${esc(step.type || '—')}</span>
+          </div>
+          <p class="en-text">${esc(step.text || '')}</p>
+          ${Array.isArray(step.subtext) && step.subtext.length ? `<ul class="en-text">${step.subtext.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        </div>
+      `;
+    });
+    s += '</div>';
+  } else {
+    s += `<pre class="json-view">${esc(JSON.stringify(sop, null, 2))}</pre>`;
+  }
+  return s;
+}
+
+function reviewView(r) {
+  const v = reviewOf(r);
+  return `
+    <div class="review-panel">
+      <div class="section-header"><h3>Your Review</h3><span class="small">Saved in local storage</span></div>
+      <div class="review-buttons">
+        ${[['approved','✓ Approve'],['attention','! Needs Attention'],['rejected','× Reject'],['unreviewed','— No Decision']].map(([k, label]) => `
+          <button class="decision ${v.decision === k ? 'active' : ''}" data-decision="${k}">${label}</button>
+        `).join('')}
+      </div>
+      <label for="reviewNotes" class="small">Notes on Action Accuracy correctness, SOP, or consistency:</label>
+      <textarea id="reviewNotes" placeholder="Enter notes for this record here...">${esc(v.notes || '')}</textarea>
+      <div class="help">You can export all your decisions and notes using the CSV button at the top. The original JSONL file is not modified.</div>
+    </div>
+  `;
+}
+
+function storeReview(r, value) {
+  reviews[keyOf(r)] = value;
+  try { localStorage.setItem(storageKey, JSON.stringify(reviews)); } catch {}
+}
+
+function stripInternal(r) {
+  const o = {...r};
+  delete o.__kind;
+  delete o.__index;
+  return o;
+}
+
+function move(dir) {
+  const arr = filtered();
+  let ix = arr.findIndex(x => keyOf(x) === selectedKey);
+  if (!arr.length) return;
+  if (ix < 0) ix = 0;
+  else ix = (ix + dir + arr.length) % arr.length;
+  select(keyOf(arr[ix]));
+  const el = Array.from($('caseList').querySelectorAll('[data-key]')).find(e => e.dataset.key === selectedKey);
+  el?.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+async function copy(str) {
+  try {
+    await navigator.clipboard.writeText(str);
+    toast('Copied to clipboard');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('Copied to clipboard'); } catch { toast('Copy failed'); }
+    ta.remove();
+  }
+}
+
+let toastTimer;
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function saveFile(name, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], {type: mime}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1800);
+}
+
+function exportCsv() {
+  const columns = ['conversation_id', 'record_type', 'scenario_id', 'target_rule', 'error_category', 'extra_turns_added', 'already_defective', 'review_status', 'review_notes'];
+  const quote = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [
+    columns.join(','),
+    ...dataset.map(r => {
+      const rev = reviewOf(r);
+      const m = r.injection_metadata || {};
+      const sp = r.sampled_params || {};
+      return [
+        r.conversation_id,
+        typeOf(r),
+        scenarioOf(r),
+        m.target_rule || sp.target_rule || '',
+        m.error_category || sp.error_category || '',
+        m.extra_turns_added ? 'true' : 'false',
+        r.__kind === 'golden' ? String(!!m.already_defective) : '',
+        rev.decision || 'unreviewed',
+        rev.notes || ''
+      ].map(quote).join(',');
+    })
+  ];
+  saveFile('golden_lens_review.csv', '\ufeff' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+  toast('Review CSV exported successfully');
+}
+
+async function handleFilesList(fileList) {
+  const files = Array.from(fileList || []);
+  const jsonFiles = files.filter(f => f.name.toLowerCase().endsWith('.json') || f.name.toLowerCase().endsWith('.jsonl'));
+  
+  if (!jsonFiles.length) {
+    toast('No JSON/JSONL files found in selected folder');
+    return;
+  }
+
+  let added = 0;
+  let replaced = 0;
+  let unrecognized = 0;
+  let emptyFiles = 0;
+
+  for (const file of jsonFiles) {
+    try {
+      const text = await file.text();
+      const trimmed = text.trim();
+      if (!trimmed) {
+        emptyFiles++;
+        continue;
+      }
+
+      let objects = [];
+      if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          objects = parsed;
+        } else if (parsed.golden || parsed.skipped) {
+          objects = [...(parsed.golden || []), ...(parsed.skipped || [])];
+        } else {
+          if (!parsed.conversation_id && !parsed.convo_id) {
+            const metaId = parsed.injection_metadata?.conversation_id;
+            if (metaId) {
+              parsed.conversation_id = metaId;
+            } else {
+              const match = file.name.match(/(?:conv_|injected_|original_)?(\d+)/i);
+              if (match) parsed.conversation_id = parseInt(match[1], 10);
+            }
+          }
+          objects = [parsed];
+        }
+      } else {
+        objects = trimmed.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+      }
+
+      const res = addRecords(objects);
+      added += res.count;
+      replaced += res.replaced;
+      unrecognized += res.unrecognized;
+    } catch (err) {
+      console.warn(`Error reading ${file.name}:`, err);
+    }
+  }
+
+  if (!selectedKey && dataset.length) selectedKey = keyOf(dataset[0]);
+  render();
+  let msg = `Loaded ${added} records`;
+  if (replaced) msg += ` (${replaced} updated)`;
+  if (emptyFiles) msg += ` · ⚠️ ${emptyFiles} file(s) were empty (0 bytes)`;
+  if (unrecognized) msg += ` · ⚠️ ${unrecognized} file(s) not in Golden/Skipped format`;
+  toast(msg);
+}
+
+async function filesImport(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  let added = 0, replaced = 0, errors = [];
+
+  for (const file of files) {
+    try {
+      const text = await file.text();
+      let objects = [];
+      const t = text.trim();
+      if (!t) continue;
+      if (t[0] === '[' || (t[0] === '{' && (() => { try { JSON.parse(t); return true; } catch { return false; } })())) {
+        const x = JSON.parse(t);
+        if (Array.isArray(x)) {
+          objects = x;
+        } else if (x.golden || x.skipped) {
+          objects = [...(x.golden || []), ...(x.skipped || [])];
+        } else {
+          if (!x.conversation_id && !x.convo_id) {
+            const metaId = x.injection_metadata?.conversation_id;
+            if (metaId) {
+              x.conversation_id = metaId;
+            } else {
+              const match = file.name.match(/(?:conv_|injected_|original_)?(\d+)/i);
+              if (match) x.conversation_id = parseInt(match[1], 10);
+            }
+          }
+          objects = [x];
+        }
+      } else {
+        objects = t.split(/\r?\n/).filter(Boolean).map((line, i) => {
+          try { return JSON.parse(line); } catch (err) { throw Error(`Line ${i+1}: ${err.message}`); }
+        });
+      }
+      const result = addRecords(objects);
+      added += result.count;
+      replaced += result.replaced;
+      if (result.unrecognized) errors.push(`${file.name}: ${result.unrecognized} unrecognized records`);
+    } catch (err) {
+      errors.push(`${file.name}: ${err.message}`);
+    }
+  }
+
+  if (!selectedKey && dataset.length) selectedKey = keyOf(dataset[0]);
+  render();
+  toast(`Added ${added} · Updated ${replaced}${errors.length ? ' · Warnings: ' + errors.join('; ').slice(0, 160) : ''}`);
+}
+
+$('folderPicker').addEventListener('change', async ev => {
+  await handleFilesList(ev.target.files);
+  ev.target.value = '';
+});
+
+$('filePicker').addEventListener('change', async ev => {
+  await filesImport(ev.target.files);
+  ev.target.value = '';
+});
+
+$('exportBtn').addEventListener('click', exportCsv);
+
+$('clearBtn').addEventListener('click', () => {
+  if (!confirm('Unload all loaded records from current view? (Saved review decisions will be kept)')) return;
+  dataset = [];
+  selectedKey = null;
+  render();
+  toast('Record list cleared');
+});
+
+$('searchBox').addEventListener('input', e => { state.search = e.target.value; renderList(); });
+
+for (const button of document.querySelectorAll('[data-kind]')) {
+  button.addEventListener('click', () => {
+    kindFilter = button.dataset.kind;
+    renderList();
+  });
+}
+
+for (const [id, key] of [['typeFilter','type'],['scenarioFilter','scenario'],['reviewFilter','review'],['sortFilter','sort']]) {
+  $(id).addEventListener('change', e => { state[key] = e.target.value; renderList(); });
+}
+
+$('themeBtn').addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('golden-lens-theme', document.documentElement.classList.contains('light') ? 'light' : 'dark'); } catch {}
+});
+try {
+  if (localStorage.getItem('golden-lens-theme') === 'light') document.documentElement.classList.add('light');
+} catch {}
+
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,input,select')) return;
+  if (e.key === '/') { e.preventDefault(); $('searchBox').focus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+});
+
+document.addEventListener('click', e => {
+  const bt = e.target.closest('[data-jump]');
+  if (bt) {
+    currentTab = 'conversation';
+    renderDetail();
+    const turn = $('turn-' + bt.dataset.jump);
+    turn?.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+});
+
+let dragCount = 0;
+window.addEventListener('dragenter', e => {
+  if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); dragCount++; $('dropOverlay').classList.add('show'); }
+});
+window.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
+window.addEventListener('dragleave', e => {
+  if (e.dataTransfer?.types?.includes('Files')) { dragCount--; if (dragCount <= 0) { dragCount = 0; $('dropOverlay').classList.remove('show'); } }
+});
+window.addEventListener('drop', async e => {
+  e.preventDefault();
+  dragCount = 0;
+  $('dropOverlay').classList.remove('show');
+
+  const items = e.dataTransfer.items;
+  if (items && items.length && items[0].webkitGetAsEntry) {
+    const files = [];
+    const queue = [];
+    for (let i = 0; i < items.length; i++) {
+      const entry = items[i].webkitGetAsEntry();
+      if (entry) queue.push(entry);
+    }
+    while (queue.length > 0) {
+      const entry = queue.shift();
+      if (entry.isFile) {
+        const file = await new Promise(resolve => entry.file(resolve));
+        files.push(file);
+      } else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        const entries = await new Promise(resolve => reader.readEntries(resolve));
+        queue.push(...entries);
+      }
+    }
+    await handleFilesList(files);
+  } else if (e.dataTransfer.files) {
+    await handleFilesList(e.dataTransfer.files);
+  }
+});
+
+if (dataset.length) selectedKey = keyOf(dataset[0]);
+render();
+
+})();
+</script>
+</body>
+</html>

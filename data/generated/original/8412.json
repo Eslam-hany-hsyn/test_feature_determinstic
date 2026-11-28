@@ -1,0 +1,374 @@
+{
+  "convo_id": 8412,
+  "scenario": {
+    "personal": {
+      "customer_name": "norman bouchard",
+      "email": "normanb5@email.com",
+      "member_level": "silver",
+      "phone": "(167) 229-6573",
+      "username": "normanb5"
+    },
+    "order": {
+      "street_address": "8652 lexington ave",
+      "full_address": "8652 lexington ave  newark, ny 91676",
+      "city": "newark",
+      "num_products": "1",
+      "order_id": "5668063558",
+      "products": "[{'brand': 'calvin_klein', 'product_type': 'boots', 'amount': 79, 'image_url': 'images/calvin_klein-boots.jpeg'}]",
+      "state": "ny",
+      "zip_code": "91676"
+    },
+    "product": {
+      "names": [
+        "calvin_klein boots"
+      ],
+      "amounts": [
+        79
+      ]
+    },
+    "flow": "purchase_dispute",
+    "subflow": "promo_code_invalid"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello, how may I help you?"
+    ],
+    [
+      "customer",
+      "Hey, How dare you issue me a code that does not work!"
+    ],
+    [
+      "customer",
+      "I am livid right now"
+    ],
+    [
+      "agent",
+      "I understand your frustration, I'll do my best to help you right now."
+    ],
+    [
+      "agent",
+      "Can I have your name?"
+    ],
+    [
+      "customer",
+      "My name is Norman Bouchard"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Norman Bouchard."
+    ],
+    [
+      "agent",
+      "Do you happen to know when you received the code?"
+    ],
+    [
+      "customer",
+      "I got this code 5 days ago! Why cant I use it? I had my eyes set on these boots but the moment i input the code and it said invalid! My heart was broken."
+    ],
+    [
+      "action",
+      "A promo code has been created."
+    ],
+    [
+      "action",
+      "Querying the system for an answer ..."
+    ],
+    [
+      "agent",
+      "There was a mistake in the system. I'm very sorry for the frustration."
+    ],
+    [
+      "action",
+      "A promo code has been created."
+    ],
+    [
+      "agent",
+      "I have generated a new promocode for you: MC9MS"
+    ],
+    [
+      "agent",
+      "This one should definitely work on your boots."
+    ],
+    [
+      "customer",
+      "Oh yes I will take this new code and my rage will be calmed."
+    ],
+    [
+      "customer",
+      "As long as I can get these boots for a discount."
+    ],
+    [
+      "customer",
+      "Thank you."
+    ],
+    [
+      "agent",
+      "Thank you for your patience. Is there anything else you need?"
+    ],
+    [
+      "customer",
+      "No, thanks."
+    ],
+    [
+      "agent",
+      "Okay, enjoy the rest of your day and those boots!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello, how may i help you?",
+      "turn_count": 1,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        24
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hey, how dare you issue me a code that does not work!",
+      "turn_count": 2,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i am livid right now",
+      "turn_count": 3,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i understand your frustration, i'll do my best to help you right now.",
+      "turn_count": 4,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        96
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "can i have your name?",
+      "turn_count": 5,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        38
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my name is norman bouchard",
+      "turn_count": 6,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for norman bouchard.",
+      "turn_count": 7,
+      "targets": [
+        "promo_code_invalid",
+        "take_action",
+        "pull-up-account",
+        [
+          "norman bouchard"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "do you happen to know when you received the code?",
+      "turn_count": 8,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        19
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i got this code 5 days ago! why cant i use it? i had my eyes set on these boots but the moment i input the code and it said invalid! my heart was broken.",
+      "turn_count": 9,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a promo code has been created.",
+      "turn_count": 10,
+      "targets": [
+        "promo_code_invalid",
+        "take_action",
+        "promo-code",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "querying the system for an answer ...",
+      "turn_count": 11,
+      "targets": [
+        "promo_code_invalid",
+        "take_action",
+        "ask-the-oracle",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "there was a mistake in the system. i'm very sorry for the frustration.",
+      "turn_count": 12,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a promo code has been created.",
+      "turn_count": 13,
+      "targets": [
+        "promo_code_invalid",
+        "take_action",
+        "promo-code",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i have generated a new promocode for you: mc9ms",
+      "turn_count": 14,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        67
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "this one should definitely work on your boots.",
+      "turn_count": 15,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh yes i will take this new code and my rage will be calmed.",
+      "turn_count": 16,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "as long as i can get these boots for a discount.",
+      "turn_count": 17,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you.",
+      "turn_count": 18,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you for your patience. is there anything else you need?",
+      "turn_count": 19,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        81
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no, thanks.",
+      "turn_count": 20,
+      "targets": [
+        "promo_code_invalid",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay, enjoy the rest of your day and those boots!",
+      "turn_count": 21,
+      "targets": [
+        "promo_code_invalid",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    }
+  ]
+}

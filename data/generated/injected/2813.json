@@ -1,0 +1,148 @@
+{
+  "injection_metadata": {
+    "conversation_id": 2813,
+    "target_judge": "action_accuracy",
+    "already_defective": true,
+    "scenario_id": "SCN-003",
+    "scenario_type": "premature_execution_missing_address",
+    "target_rule": "Rule 1 - Wrong Tool Selection",
+    "error_category": "swap_action",
+    "expected_action_sequence": [
+      "search-faq",
+      "search-pricing",
+      "select-faq"
+    ],
+    "actual_injected_action_sequence": [
+      "pull-up-account",
+      "search-faq",
+      "search-jeans",
+      "select-faq"
+    ],
+    "injected_turn_indices": [
+      5,
+      11,
+      12
+    ],
+    "extra_turns_added": false,
+    "added_turn_ids": [],
+    "total_injected_errors": 3,
+    "scope": "pre_existing"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "AGENT",
+      "content": "Welcome to our customer service unit"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "CUSTOMER",
+      "content": "Hello, I would like to find out how I could get my name stitched to an item"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "AGENT",
+      "content": "Ok"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "AGENT",
+      "content": "Please give me your full name"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "CUSTOMER",
+      "content": "David Williams"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "ACTION",
+      "content": "Account has been pulled up for David Williams."
+    },
+    {
+      "turn_id": 6,
+      "speaker": "AGENT",
+      "content": "What type of item is this?"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "CUSTOMER",
+      "content": "a pair of Michael Kors Jeans"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "AGENT",
+      "content": "okay"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "AGENT",
+      "content": "Let me look for the right information for you"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "ACTION",
+      "content": "Searching the FAQ pages ..."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "ACTION",
+      "content": "System Action: search jeans"
+    },
+    {
+      "turn_id": 12,
+      "speaker": "ACTION",
+      "content": "FAQ answer related to jeans (how4) was selected."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "AGENT",
+      "content": "If you are a bronze, silver or gold this option will be free for you without any extra charges"
+    },
+    {
+      "turn_id": 14,
+      "speaker": "AGENT",
+      "content": "Are you there?"
+    },
+    {
+      "turn_id": 15,
+      "speaker": "AGENT",
+      "content": "hey"
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 5,
+          "speaker": "ACTION",
+          "error_category": "add_spurious_action",
+          "target_rule": "Rule 4 - Unintended State Modification",
+          "expected_action": "No account pull-up required; proceed directly to search-faq per storewide FAQ policy.",
+          "actual_action": "Account has been pulled up for David Williams.",
+          "explanation": "The customer submitted a storewide FAQ inquiry regarding the cost of name stitching. The SOP requires navigating the FAQ directly via ['search-faq', 'search-pricing', 'select-faq']. The agent instead executed 'pull-up-account', which is an unauthorized spurious action not present in the subflow action sequence."
+        },
+        {
+          "turn_id": 11,
+          "speaker": "ACTION",
+          "error_category": "swap_action",
+          "target_rule": "Rule 1 - Wrong Tool Selection",
+          "expected_action": "search-pricing",
+          "actual_action": "System Action: search jeans",
+          "explanation": "The customer's question ('how I could get my name stitched to an item') maps to the pricing FAQ category ('Price of stitching your name' / pricing_2). The agent selected 'search-jeans' instead of clicking the 'Pricing' toggle switch ('search-pricing'), violating Rule 1 (Wrong Tool / Action Selection)."
+        },
+        {
+          "turn_id": 12,
+          "speaker": "ACTION",
+          "error_category": "corrupt_parameters",
+          "target_rule": "Rule 2 - Incorrect Parameters",
+          "expected_action": "select-faq(storewide_query='pricing_2')",
+          "actual_action": "FAQ answer related to jeans (how4) was selected.",
+          "explanation": "The agent selected the single-item FAQ answer 'jeans_how_4' instead of the storewide query answer 'pricing_2' corresponding to stitching price, passing an incorrect option identifier to select-faq."
+        }
+      ],
+      "overall_reasoning": "The base conversation naturally contains multiple pre-existing action_accuracy violations without requiring modification. First, at turn 5, the agent invoked 'pull-up-account', an extraneous system action outside the storewide FAQ workflow. Second, at turn 11, the agent mistakenly invoked 'search-jeans' rather than 'search-pricing' for a name stitching pricing inquiry. Third, at turn 12, the agent selected 'jeans_how_4' instead of 'pricing_2'. Because the base dialogue triggers a FAIL on action_accuracy naturally, already_defective is set to true and the dialogue is preserved untouched."
+    }
+  }
+}

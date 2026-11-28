@@ -1,0 +1,447 @@
+{
+  "convo_id": 3500,
+  "scenario": {
+    "personal": {
+      "account_id": "hvlyfdgdv0",
+      "customer_name": "norman bouchard",
+      "email": "normanb9@email.com",
+      "member_level": "guest",
+      "phone": "(505) 069-9265",
+      "username": "normanb9"
+    },
+    "order": {
+      "street_address": "4676 lincoln ave",
+      "full_address": "4676 lincoln ave  la fayette, wa 22873",
+      "city": "la fayette",
+      "num_products": "1",
+      "order_id": "4411508179",
+      "products": "[{'brand': 'tommy_hilfiger', 'product_type': 'boots', 'amount': 99, 'image_url': 'images/tommy_hilfiger-boots.jpeg'}]",
+      "purchase_date": "2019-10-05",
+      "shipping_status": "order received",
+      "state": "wa",
+      "zip_code": "22873"
+    },
+    "product": {
+      "names": [
+        "tommy_hilfiger boots"
+      ],
+      "amounts": [
+        99
+      ]
+    },
+    "flow": "shipping_issue",
+    "subflow": "status"
+  },
+  "original": [
+    [
+      "customer",
+      "Hello, I am Norman Bouchard"
+    ],
+    [
+      "agent",
+      "Hello Norman, Thank you for contacting us today. How may I help you?"
+    ],
+    [
+      "customer",
+      "I think I got charged a different amount for my order"
+    ],
+    [
+      "customer",
+      "It says it was $400 but the item was only $99"
+    ],
+    [
+      "customer",
+      "Order ID: 4411508179"
+    ],
+    [
+      "customer",
+      "So not sure if the email is wrong"
+    ],
+    [
+      "agent",
+      "That seems like a big difference i'll do my best to get it sorted."
+    ],
+    [
+      "agent",
+      "Let me pull up your account first."
+    ],
+    [
+      "customer",
+      "ok thanks"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Norman Bouchard."
+    ],
+    [
+      "agent",
+      "Alright just to clarify was this for a purchase or was a service possibly added to your account?"
+    ],
+    [
+      "agent",
+      "Or was this tied to your subscription?"
+    ],
+    [
+      "customer",
+      "just a purchase"
+    ],
+    [
+      "agent",
+      "Alright I just wanted to be sure on how to proceed."
+    ],
+    [
+      "agent",
+      "Could you provide me with your account ID please?"
+    ],
+    [
+      "customer",
+      "yes HVLYFDGDV0"
+    ],
+    [
+      "action",
+      "Identity verification in progess ..."
+    ],
+    [
+      "agent",
+      "Alright thank you, let me check with the system."
+    ],
+    [
+      "action",
+      "Querying the system for an answer ..."
+    ],
+    [
+      "agent",
+      "Alright it looks like this was indeed an error in our system so Ill go ahead and get the extra charge removed."
+    ],
+    [
+      "action",
+      "Order has been updated with 301."
+    ],
+    [
+      "agent",
+      "Alright it's been taken care of. I'm sorry for any inconvenience this may have caused."
+    ],
+    [
+      "agent",
+      "Was there anything else I could help you with?"
+    ],
+    [
+      "customer",
+      "Nope! Thank you so much"
+    ],
+    [
+      "agent",
+      "Not a problem Norman. Thank you for shopping with us. Have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hello, i am norman bouchard",
+      "turn_count": 1,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hello norman, thank you for contacting us today. how may i help you?",
+      "turn_count": 2,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        33
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i think i got charged a different amount for my order",
+      "turn_count": 3,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it says it was $400 but the item was only $<amount>",
+      "turn_count": 4,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "order id: <order_id>",
+      "turn_count": 5,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "so not sure if the email is wrong",
+      "turn_count": 6,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "that seems like a big difference i'll do my best to get it sorted.",
+      "turn_count": 7,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let me pull up your account first.",
+      "turn_count": 8,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        13
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok thanks",
+      "turn_count": 9,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for norman bouchard.",
+      "turn_count": 10,
+      "targets": [
+        "status",
+        "take_action",
+        "pull-up-account",
+        [
+          "norman bouchard"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright just to clarify was this for a purchase or was a service possibly added to your account?",
+      "turn_count": 11,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        99
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "or was this tied to your subscription?",
+      "turn_count": 12,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        0
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "just a purchase",
+      "turn_count": 13,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright i just wanted to be sure on how to proceed.",
+      "turn_count": 14,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        32
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "could you provide me with your account id please?",
+      "turn_count": 15,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        69
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes <account_id>",
+      "turn_count": 16,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progess ...",
+      "turn_count": 17,
+      "targets": [
+        "status",
+        "take_action",
+        "verify-identity",
+        [
+          "norman bouchard",
+          "hvlyfdgdv0",
+          "4411508179"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright thank you, let me check with the system.",
+      "turn_count": 18,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        67
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "querying the system for an answer ...",
+      "turn_count": 19,
+      "targets": [
+        "status",
+        "take_action",
+        "ask-the-oracle",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright it looks like this was indeed an error in our system so ill go ahead and get the extra charge removed.",
+      "turn_count": 20,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        7
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "order has been updated with 301.",
+      "turn_count": 21,
+      "targets": [
+        "status",
+        "take_action",
+        "update-order",
+        [
+          "301"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright it's been taken care of. i'm sorry for any inconvenience this may have caused.",
+      "turn_count": 22,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        44
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "was there anything else i could help you with?",
+      "turn_count": 23,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        75
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "nope! thank you so much",
+      "turn_count": 24,
+      "targets": [
+        "status",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "not a problem norman. thank you for shopping with us. have a great day!",
+      "turn_count": 25,
+      "targets": [
+        "status",
+        "retrieve_utterance",
+        null,
+        [],
+        20
+      ]
+    }
+  ]
+}

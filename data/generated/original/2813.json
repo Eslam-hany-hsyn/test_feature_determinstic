@@ -1,0 +1,297 @@
+{
+  "convo_id": 2813,
+  "scenario": {
+    "personal": {
+      "customer_name": "david williams",
+      "member_level": "silver",
+      "phone": "(300) 537-4902"
+    },
+    "order": {
+      "street_address": "8272 kennedy st",
+      "full_address": "8272 kennedy st  brighton, tx 14046",
+      "city": "brighton",
+      "num_products": "3",
+      "products": "[{'brand': 'guess', 'product_type': 'boots', 'amount': 94, 'image_url': 'images/guess-boots.jpeg'}, {'brand': 'michael_kors', 'product_type': 'jeans', 'amount': 94, 'image_url': 'images/michael_kors-jeans.jpeg'}, {'brand': 'tommy_hilfiger', 'product_type': 'shirt', 'amount': 79, 'image_url': 'images/tommy_hilfiger-shirt.jpeg'}]",
+      "state": "tx",
+      "zip_code": "14046"
+    },
+    "product": {
+      "names": [
+        "guess boots",
+        "michael_kors jeans",
+        "tommy_hilfiger shirt"
+      ],
+      "amounts": [
+        94,
+        94,
+        79
+      ]
+    },
+    "flow": "storewide_query",
+    "subflow": "pricing_2"
+  },
+  "original": [
+    [
+      "agent",
+      "Welcome to our customer service unit"
+    ],
+    [
+      "customer",
+      "Hello, I would like to find out how I could get my name stitched to an item"
+    ],
+    [
+      "agent",
+      "Ok"
+    ],
+    [
+      "agent",
+      "Please give me your full name"
+    ],
+    [
+      "customer",
+      "David Williams"
+    ],
+    [
+      "action",
+      "Account has been pulled up for David Williams."
+    ],
+    [
+      "agent",
+      "What type of item is this?"
+    ],
+    [
+      "customer",
+      "a pair of Michael Kors Jeans"
+    ],
+    [
+      "agent",
+      "okay"
+    ],
+    [
+      "agent",
+      "Let me look for the right information for you"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search jeans"
+    ],
+    [
+      "action",
+      "FAQ answer related to jeans (how4) was selected."
+    ],
+    [
+      "agent",
+      "If you are a bronze, silver or gold this option will be free for you without any extra charges"
+    ],
+    [
+      "agent",
+      "Are you there?"
+    ],
+    [
+      "agent",
+      "hey"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "welcome to our customer service unit",
+      "turn_count": 1,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        14
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hello, i would like to find out how i could get my name stitched to an item",
+      "turn_count": 2,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok",
+      "turn_count": 3,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "please give me your full name",
+      "turn_count": 4,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        25
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "david williams",
+      "turn_count": 5,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for david williams.",
+      "turn_count": 6,
+      "targets": [
+        "pricing",
+        "take_action",
+        "pull-up-account",
+        [
+          "david williams"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what type of item is this?",
+      "turn_count": 7,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        91
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "a pair of michael kors jeans",
+      "turn_count": 8,
+      "targets": [
+        "pricing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay",
+      "turn_count": 9,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        20
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let me look for the right information for you",
+      "turn_count": 10,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        39
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 11,
+      "targets": [
+        "pricing",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search jeans",
+      "turn_count": 12,
+      "targets": [
+        "pricing",
+        "take_action",
+        "search-jeans",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to jeans (how4) was selected.",
+      "turn_count": 13,
+      "targets": [
+        "pricing",
+        "take_action",
+        "select-faq",
+        [
+          "jeans_how_4"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "if you are a bronze, silver or gold this option will be free for you without any extra charges",
+      "turn_count": 14,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        99
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "are you there?",
+      "turn_count": 15,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        49
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hey",
+      "turn_count": 16,
+      "targets": [
+        "pricing",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    }
+  ]
+}

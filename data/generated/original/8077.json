@@ -1,0 +1,373 @@
+{
+  "convo_id": 8077,
+  "scenario": {
+    "personal": {
+      "customer_name": "sanya afzal",
+      "email": "sanyaafzal837@email.com",
+      "member_level": "silver",
+      "phone": "(256) 498-4385",
+      "username": "sanyaafzal837"
+    },
+    "order": {
+      "street_address": "4514 primrose ave",
+      "full_address": "4514 primrose ave  san mateo, ny 71025",
+      "city": "san mateo",
+      "num_products": "1",
+      "products": "[{'brand': 'guess', 'product_type': 'jeans', 'amount': 49, 'image_url': 'images/guess-jeans.jpeg'}]",
+      "state": "ny",
+      "zip_code": "71025"
+    },
+    "product": {
+      "names": [
+        "guess jeans"
+      ],
+      "amounts": [
+        49
+      ]
+    },
+    "flow": "troubleshoot_site",
+    "subflow": "shopping_cart"
+  },
+  "original": [
+    [
+      "customer",
+      "hello"
+    ],
+    [
+      "agent",
+      "hi"
+    ],
+    [
+      "customer",
+      "Yes i'm trying to put items into my cart but it's not updating"
+    ],
+    [
+      "agent",
+      "Let's look into it"
+    ],
+    [
+      "agent",
+      "Give me your full name"
+    ],
+    [
+      "customer",
+      "Sanya Afzal"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Sanya Afzal."
+    ],
+    [
+      "agent",
+      "Try the following steps"
+    ],
+    [
+      "agent",
+      "Logout from your account and log back in. Then try it again"
+    ],
+    [
+      "action",
+      "Agent is looking for solutions ..."
+    ],
+    [
+      "customer",
+      "ok one sec"
+    ],
+    [
+      "customer",
+      "still doing the same thing"
+    ],
+    [
+      "agent",
+      "Let's try another"
+    ],
+    [
+      "customer",
+      "ok"
+    ],
+    [
+      "agent",
+      "Can you try refreshing the page"
+    ],
+    [
+      "agent",
+      "then try tp add the item again"
+    ],
+    [
+      "customer",
+      "okay, great that worked"
+    ],
+    [
+      "customer",
+      "thank you"
+    ],
+    [
+      "agent",
+      "Nice"
+    ],
+    [
+      "agent",
+      "Will that be all for today?"
+    ],
+    [
+      "customer",
+      "yes"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hello",
+      "turn_count": 1,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hi",
+      "turn_count": 2,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes i'm trying to put items into my cart but it's not updating",
+      "turn_count": 3,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let's look into it",
+      "turn_count": 4,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "give me your full name",
+      "turn_count": 5,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        19
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sanya afzal",
+      "turn_count": 6,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for sanya afzal.",
+      "turn_count": 7,
+      "targets": [
+        "shopping_cart",
+        "take_action",
+        "pull-up-account",
+        [
+          "sanya afzal"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "try the following steps",
+      "turn_count": 8,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        91
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "logout from your account and log back in. then try it again",
+      "turn_count": 9,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        83
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "agent is looking for solutions ...",
+      "turn_count": 10,
+      "targets": [
+        "shopping_cart",
+        "take_action",
+        "log-out-in",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok one sec",
+      "turn_count": 11,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "still doing the same thing",
+      "turn_count": 12,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let's try another",
+      "turn_count": 13,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        35
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "ok",
+      "turn_count": 14,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "can you try refreshing the page",
+      "turn_count": 15,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        58
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "then try tp add the item again",
+      "turn_count": 16,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay, great that worked",
+      "turn_count": 17,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you",
+      "turn_count": 18,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "nice",
+      "turn_count": 19,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        57
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "will that be all for today?",
+      "turn_count": 20,
+      "targets": [
+        "shopping_cart",
+        "retrieve_utterance",
+        null,
+        [],
+        3
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes",
+      "turn_count": 21,
+      "targets": [
+        "shopping_cart",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+    "injection_metadata": {
+        "conversation_id": 9489,
+        "target_judge": "action_accuracy",
+        "already_defective": false,
+        "injection_mechanism": "swap_action",
+        "expected_action_sequence": [
+            "pull-up-account",
+            "validate-purchase",
+            "notify-team",
+            "update-order"
+        ],
+        "actual_injected_action_sequence": [
+            "verify-identity",
+            "validate-purchase"
+        ],
+        "scenario_modified": false,
+        "modified_scenario_fields": {},
+        "injected_turn_indices": [
+            5
+        ],
+        "total_injected_errors": 1,
+        "target_dialogue_phase": "early",
+        "error_category": "swap_action",
+        "scope": "single_turn"
+    },
+    "injected_conversation": [
+        {
+            "turn_id": 0,
+            "speaker": "AGENT",
+            "content": "good afternoon, how can I help you?"
+        },
+        {
+            "turn_id": 1,
+            "speaker": "CUSTOMER",
+            "content": "just wanted to check on the status of a refund"
+        },
+        {
+            "turn_id": 2,
+            "speaker": "AGENT",
+            "content": "sure, would you give me your full name or account ID"
+        },
+        {
+            "turn_id": 3,
+            "speaker": "CUSTOMER",
+            "content": "Alessandro Phoenix"
+        },
+        {
+            "turn_id": 4,
+            "speaker": "CUSTOMER",
+            "content": "aphoenix939"
+        },
+        {
+            "turn_id": 5,
+            "speaker": "ACTION",
+            "content": "Identity verified for customer Alessandro Phoenix."
+        },
+        {
+            "turn_id": 6,
+            "speaker": "AGENT",
+            "content": "additional to this you would give me the order ID and email"
+        },
+        {
+            "turn_id": 7,
+            "speaker": "AGENT",
+            "content": "please"
+        },
+        {
+            "turn_id": 8,
+            "speaker": "CUSTOMER",
+            "content": "7916676427"
+        },
+        {
+            "turn_id": 9,
+            "speaker": "CUSTOMER",
+            "content": "aphoenix939@email.com"
+        },
+        {
+            "turn_id": 10,
+            "speaker": "CUSTOMER",
+            "content": "no worries"
+        },
+        {
+            "turn_id": 11,
+            "speaker": "ACTION",
+            "content": "Purchase validation in progress ..."
+        },
+        {
+            "turn_id": 12,
+            "speaker": "AGENT",
+            "content": "everything in order, soon I will indicate the status of your refund."
+        },
+        {
+            "turn_id": 13,
+            "speaker": "CUSTOMER",
+            "content": "great"
+        },
+        {
+            "turn_id": 14,
+            "speaker": "CUSTOMER",
+            "content": "let me know"
+        },
+        {
+            "turn_id": 15,
+            "speaker": "AGENT",
+            "content": "It is currently in progress and the payment method with which it is being processed is online towards your credit card."
+        },
+        {
+            "turn_id": 16,
+            "speaker": "CUSTOMER",
+            "content": "how much long till it is refunded"
+        },
+        {
+            "turn_id": 17,
+            "speaker": "AGENT",
+            "content": "less than a week"
+        },
+        {
+            "turn_id": 18,
+            "speaker": "CUSTOMER",
+            "content": "great thanks for your help"
+        },
+        {
+            "turn_id": 19,
+            "speaker": "AGENT",
+            "content": "a pleasure to help you"
+        },
+        {
+            "turn_id": 20,
+            "speaker": "AGENT",
+            "content": "have a nice day"
+        }
+    ],
+    "judge_evaluations": {
+        "action_accuracy": {
+            "verdict": "FAIL",
+            "violations": [
+                {
+                    "turn_id": 5,
+                    "speaker": "ACTION",
+                    "error_category": "swap_action",
+                    "expected_action": "pull-up-account",
+                    "actual_action": "verify-identity",
+                    "explanation": "The SOP requires the agent to invoke 'Pull up Account' (pull-up-account) using the customer's full name or account ID during the initial lookup phase. Instead, the agent erroneously invoked 'verify-identity', selecting an incorrect tool that does not correspond to the required initial account retrieval step."
+                }
+            ],
+            "overall_reasoning": "The agent committed a wrong tool selection defect in the early dialogue phase at turn 5. When the customer provided their name and account ID, the SOP mandated invoking 'pull-up-account' to retrieve the account. Instead, the agent executed 'verify-identity'. This tool swap directly violates rule 1 (Wrong Tool / Action Selection) of the action_accuracy contract, resulting in an executed sequence of ['verify-identity', 'validate-purchase'] instead of starting with 'pull-up-account'."
+        }
+    }
+}

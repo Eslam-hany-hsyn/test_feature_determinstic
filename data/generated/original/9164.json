@@ -1,0 +1,730 @@
+{
+  "convo_id": 9164,
+  "scenario": {
+    "personal": {
+      "account_id": "ishr1u7dnk",
+      "customer_name": "crystal minh",
+      "email": "crystalm461@email.com",
+      "member_level": "bronze",
+      "phone": "(037) 331-2573",
+      "username": "crystalm461"
+    },
+    "order": {
+      "street_address": "4664 circle drive",
+      "full_address": "4664 circle drive  newark, wa 6948",
+      "city": "newark",
+      "num_products": "1",
+      "order_id": "3362001610",
+      "packaging": "no",
+      "payment_method": "debit card",
+      "products": "[{'brand': 'michael_kors', 'product_type': 'jeans', 'amount': 59, 'image_url': 'images/michael_kors-jeans.jpeg'}]",
+      "purchase_date": "2020-01-14",
+      "state": "wa",
+      "zip_code": "6948"
+    },
+    "product": {
+      "names": [
+        "michael_kors jeans"
+      ],
+      "amounts": [
+        59
+      ]
+    },
+    "flow": "product_defect",
+    "subflow": "refund_initiate"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello! Thank you for shopping with AcmeBrands. How may I assist you?"
+    ],
+    [
+      "customer",
+      "Greetings!"
+    ],
+    [
+      "customer",
+      "I was wondering if I could get a refund on a pair of Michael Kors jeans I bought"
+    ],
+    [
+      "agent",
+      "I'll be glad to help you with that. May I get your full name, please?"
+    ],
+    [
+      "customer",
+      "My name is Crystal Minh"
+    ],
+    [
+      "action",
+      "Account has been pulled up for Crystal Minh."
+    ],
+    [
+      "agent",
+      "Thank you, Crystal. May I ask the reason for the refund, please?"
+    ],
+    [
+      "customer",
+      "I don't like the way the jeans look after all"
+    ],
+    [
+      "customer",
+      "I would like ti refunded before it ships"
+    ],
+    [
+      "customer",
+      "Hello?"
+    ],
+    [
+      "agent",
+      "Thank you Crystal, I will make a note of it now."
+    ],
+    [
+      "agent",
+      "To continue assisting you, may I please get your Account ID and Order ID?"
+    ],
+    [
+      "customer",
+      "Sure"
+    ],
+    [
+      "customer",
+      "My account ID is ISHR1U7DNK"
+    ],
+    [
+      "customer",
+      "The order id is 3362001610"
+    ],
+    [
+      "action",
+      "Identity verification in progress ..."
+    ],
+    [
+      "action",
+      "A reason of Do Not Like has been recorded."
+    ],
+    [
+      "agent",
+      "Thank you, Crystal. To validate your purchase, may I please get your Username, Email Address, and Order ID?"
+    ],
+    [
+      "customer",
+      "Yes"
+    ],
+    [
+      "customer",
+      "My user name is crystalm461"
+    ],
+    [
+      "customer",
+      "The email address is crystalm461@email.com"
+    ],
+    [
+      "customer",
+      "I gave you the order id of 3362001610"
+    ],
+    [
+      "action",
+      "Purchase validation in progress ..."
+    ],
+    [
+      "agent",
+      "Perfect, thank you!"
+    ],
+    [
+      "agent",
+      "May I ask how you would like to receive your refund?"
+    ],
+    [
+      "customer",
+      "Can I have the money back on my debit card?"
+    ],
+    [
+      "agent",
+      "We can issue a gift card, credit your account, mail out a paper check, or refund your credit card on file."
+    ],
+    [
+      "agent",
+      "Refunds to debit cards are not available at this time."
+    ],
+    [
+      "customer",
+      "Okay, please credit my account then"
+    ],
+    [
+      "customer",
+      "That works fine"
+    ],
+    [
+      "action",
+      "A reason of Add Value has been recorded."
+    ],
+    [
+      "customer",
+      "Thank you"
+    ],
+    [
+      "action",
+      "Details of ISHR1U7DNK have been entered."
+    ],
+    [
+      "agent",
+      "And Crystal, what is the dollar amount for the refund you're requesting, please?"
+    ],
+    [
+      "customer",
+      "It is $59"
+    ],
+    [
+      "customer",
+      "Anything else?"
+    ],
+    [
+      "action",
+      "A refund has been made for the amount of $59."
+    ],
+    [
+      "agent",
+      "You're all set! $59 has been credited back to your account."
+    ],
+    [
+      "agent",
+      "Is there anything more I may help you with today?"
+    ],
+    [
+      "customer",
+      "Okay, that's great!"
+    ],
+    [
+      "customer",
+      "That is all I needed"
+    ],
+    [
+      "agent",
+      "Thank you so much for contacting AcmeBrands customer service. Goodbye!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello! thank you for shopping with acmebrands. how may i assist you?",
+      "turn_count": 1,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        75
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "greetings!",
+      "turn_count": 2,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was wondering if i could get a refund on a pair of michael kors jeans i bought",
+      "turn_count": 3,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i'll be glad to help you with that. may i get your full name, please?",
+      "turn_count": 4,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        74
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my name is crystal minh",
+      "turn_count": 5,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for crystal minh.",
+      "turn_count": 6,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "pull-up-account",
+        [
+          "crystal minh"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, crystal. may i ask the reason for the refund, please?",
+      "turn_count": 7,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        90
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i don't like the way the jeans look after all",
+      "turn_count": 8,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i would like ti refunded before it ships",
+      "turn_count": 9,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hello?",
+      "turn_count": 10,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you crystal, i will make a note of it now.",
+      "turn_count": 11,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        88
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "to continue assisting you, may i please get your account id and order id?",
+      "turn_count": 12,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        45
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sure",
+      "turn_count": 13,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my account id is <account_id>",
+      "turn_count": 14,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "the order id is <order_id>",
+      "turn_count": 15,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progress ...",
+      "turn_count": 16,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "verify-identity",
+        [
+          "crystal minh",
+          "ishr1u7dnk",
+          "3362001610"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a reason of do not like has been recorded.",
+      "turn_count": 17,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "record-reason",
+        [
+          "do not like"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, crystal. to validate your purchase, may i please get your username, email address, and order id?",
+      "turn_count": 18,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        87
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes",
+      "turn_count": 19,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my user name is <username>",
+      "turn_count": 20,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "the email address is <email>",
+      "turn_count": 21,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i gave you the order id of <order_id>",
+      "turn_count": 22,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "purchase validation in progress ...",
+      "turn_count": 23,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "validate-purchase",
+        [
+          "crystalm461",
+          "crystalm461@email.com",
+          "3362001610"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "perfect, thank you!",
+      "turn_count": 24,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        58
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "may i ask how you would like to receive your refund?",
+      "turn_count": 25,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        89
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "can i have the money back on my debit card?",
+      "turn_count": 26,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "we can issue a gift card, credit your account, mail out a paper check, or refund your credit card on file.",
+      "turn_count": 27,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        87
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "refunds to debit cards are not available at this time.",
+      "turn_count": 28,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        18
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay, please credit my account then",
+      "turn_count": 29,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that works fine",
+      "turn_count": 30,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a reason of add value has been recorded.",
+      "turn_count": 31,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "record-reason",
+        [
+          "add value"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you",
+      "turn_count": 32,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of <account_id> have been entered.",
+      "turn_count": 33,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "enter-details",
+        [
+          "ishr1u7dnk"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "and crystal, what is the dollar amount for the refund you're requesting, please?",
+      "turn_count": 34,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        42
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it is $<amount>",
+      "turn_count": 35,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "anything else?",
+      "turn_count": 36,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a refund has been made for the amount of $<amount>.",
+      "turn_count": 37,
+      "targets": [
+        "refund_initiate",
+        "take_action",
+        "offer-refund",
+        [
+          "59"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you're all set! $<amount> has been credited back to your account.",
+      "turn_count": 38,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        40
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything more i may help you with today?",
+      "turn_count": 39,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        5
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "okay, that's great!",
+      "turn_count": 40,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that is all i needed",
+      "turn_count": 41,
+      "targets": [
+        "refund_initiate",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you so much for contacting acmebrands customer service. goodbye!",
+      "turn_count": 42,
+      "targets": [
+        "refund_initiate",
+        "retrieve_utterance",
+        null,
+        [],
+        71
+      ]
+    }
+  ]
+}

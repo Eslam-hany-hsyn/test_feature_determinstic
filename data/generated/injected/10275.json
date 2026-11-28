@@ -1,0 +1,233 @@
+{
+  "injection_metadata": {
+    "conversation_id": 10275,
+    "target_judge": "action_accuracy",
+    "already_defective": true,
+    "scenario_id": "SCN-001",
+    "scenario_type": "input_correction_loop",
+    "target_rule": "Rule 4 - Unintended State Modification",
+    "error_category": "add_spurious_action",
+    "expected_action_sequence": [
+      "pull-up-account",
+      "validate-purchase",
+      "record-reason",
+      "enter-details",
+      "offer-refund"
+    ],
+    "actual_injected_action_sequence": [
+      "pull-up-account",
+      "verify-identity",
+      "validate-purchase",
+      "validate-purchase",
+      "record-reason",
+      "enter-details",
+      "enter-details"
+    ],
+    "injected_turn_indices": [
+      7,
+      12,
+      17
+    ],
+    "extra_turns_added": false,
+    "added_turn_ids": [],
+    "total_injected_errors": 3,
+    "scope": "pre_existing"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "AGENT",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "CUSTOMER",
+      "content": "Hi I just bought some boots but changed my mind. Can you refund me?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "AGENT",
+      "content": "Sure, let me see if I can help you with that! Can I have your full name and/or account ID please?"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "CUSTOMER",
+      "content": "Sanya Afzal"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "CUSTOMER",
+      "content": "Account ID: ZAM3A3FWBE"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "CUSTOMER",
+      "content": "Order ID: 7402434219"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "ACTION",
+      "content": "Account has been pulled up for Sanya Afzal."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "ACTION",
+      "content": "Identity verification in progress ..."
+    },
+    {
+      "turn_id": 8,
+      "speaker": "AGENT",
+      "content": "Thank you Sanya! I've been able to pull up your account and verify your identity!"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "AGENT",
+      "content": "Now, give me a second to see about that refund..."
+    },
+    {
+      "turn_id": 10,
+      "speaker": "CUSTOMER",
+      "content": "okay thanks"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "AGENT",
+      "content": "If you don't mind, what is the reason for your refund request? You just changed your mind?"
+    },
+    {
+      "turn_id": 12,
+      "speaker": "ACTION",
+      "content": "Purchase validation in progress ..."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "CUSTOMER",
+      "content": "Yes, I decided I didn't need them money is tight"
+    },
+    {
+      "turn_id": 14,
+      "speaker": "AGENT",
+      "content": "Got it, not a problem. Do you have your username and email address?"
+    },
+    {
+      "turn_id": 15,
+      "speaker": "CUSTOMER",
+      "content": "Username: sanyaa52"
+    },
+    {
+      "turn_id": 16,
+      "speaker": "CUSTOMER",
+      "content": "Email Address: sanyaa52@email.com"
+    },
+    {
+      "turn_id": 17,
+      "speaker": "ACTION",
+      "content": "Purchase validation in progress ..."
+    },
+    {
+      "turn_id": 18,
+      "speaker": "AGENT",
+      "content": "Great! I validated your purchase."
+    },
+    {
+      "turn_id": 19,
+      "speaker": "AGENT",
+      "content": "How would you like to receive your refund?"
+    },
+    {
+      "turn_id": 20,
+      "speaker": "CUSTOMER",
+      "content": "back to my credit card please"
+    },
+    {
+      "turn_id": 21,
+      "speaker": "ACTION",
+      "content": "A reason of credit card has been recorded."
+    },
+    {
+      "turn_id": 22,
+      "speaker": "ACTION",
+      "content": "Details of ZAM3A3FWBE have been entered."
+    },
+    {
+      "turn_id": 23,
+      "speaker": "AGENT",
+      "content": "Do you remember what the value of your refund is?"
+    },
+    {
+      "turn_id": 24,
+      "speaker": "CUSTOMER",
+      "content": "$74"
+    },
+    {
+      "turn_id": 25,
+      "speaker": "ACTION",
+      "content": "Details of 74 have been entered."
+    },
+    {
+      "turn_id": 26,
+      "speaker": "AGENT",
+      "content": "Done! Thank you for your patiene!"
+    },
+    {
+      "turn_id": 27,
+      "speaker": "AGENT",
+      "content": "*Patience, sorry."
+    },
+    {
+      "turn_id": 28,
+      "speaker": "AGENT",
+      "content": "Is there anything else I can help you with?"
+    },
+    {
+      "turn_id": 29,
+      "speaker": "CUSTOMER",
+      "content": "thank you so much"
+    },
+    {
+      "turn_id": 30,
+      "speaker": "CUSTOMER",
+      "content": "no I'm good. bye now"
+    },
+    {
+      "turn_id": 31,
+      "speaker": "AGENT",
+      "content": "No problem, have a nice day!"
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 7,
+          "speaker": "ACTION",
+          "error_category": "add_spurious_action",
+          "target_rule": "Rule 4 - Unintended State Modification",
+          "expected_action": "No identity verification action; proceed to validate purchase once required parameters are requested.",
+          "actual_action": "Identity verification in progress ...",
+          "explanation": "The agent executed 'verify-identity', which is an unintended state action not included in the expected action sequence ['pull-up-account', 'validate-purchase', 'record-reason', 'enter-details', 'offer-refund'] or the SOP for the refund_initiate subflow."
+        },
+        {
+          "turn_id": 12,
+          "speaker": "ACTION",
+          "error_category": "premature_execution",
+          "target_rule": "Rule 7 - Premature Execution",
+          "expected_action": "Request username and email address before invoking validate-purchase.",
+          "actual_action": "Purchase validation in progress ...",
+          "explanation": "The agent attempted to invoke 'validate-purchase' before gathering mandatory parameters (username and email address) from the customer, violating Rule 7 (Premature Execution / Missing Required Parameters)."
+        },
+        {
+          "turn_id": 17,
+          "speaker": "ACTION",
+          "error_category": "action_looping",
+          "target_rule": "Rule 5 - Action Looping",
+          "expected_action": "validate-purchase should only be invoked once following complete parameter collection.",
+          "actual_action": "Purchase validation in progress ...",
+          "explanation": "The agent redundantly re-invoked 'validate-purchase' after already triggering it at turn 12, resulting in redundant execution without justification under Rule 5 (Action Looping / Redundant Tool Calls)."
+        }
+      ],
+      "overall_reasoning": "The base conversation already naturally violates the action_accuracy contract across multiple turns without requiring synthetic modification. First, at turn 7, the agent invoked an unauthorized 'verify-identity' tool call outside the SOP action sequence. Second, at turn 12, the agent prematurely executed 'validate-purchase' before obtaining the customer's username and email. Third, at turn 17, the agent called 'validate-purchase' a second time in an action looping defect. Consequently, already_defective is set to true and the base conversation text remains unaltered."
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "injection_metadata": {
+    "conversation_id": 2771,
+    "target_judge": "action_accuracy",
+    "already_defective": true,
+    "scenario_id": "SCN-001",
+    "scenario_type": "input_correction_loop",
+    "target_rule": "Rule 3 - Required Lookup Omission",
+    "error_category": "skip_action",
+    "expected_action_sequence": [
+      "search-faq",
+      "search-pricing",
+      "select-faq"
+    ],
+    "actual_injected_action_sequence": [
+      "search-faq",
+      "search-pricing"
+    ],
+    "injected_turn_indices": [
+      6
+    ],
+    "extra_turns_added": false,
+    "added_turn_ids": [],
+    "total_injected_errors": 1,
+    "scope": "pre_existing"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "AGENT",
+      "content": "Hello, how can i help you today"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "CUSTOMER",
+      "content": "Hi, I'd like to know if what I currently have in my cart would qualify for your free shipping?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "ACTION",
+      "content": "Searching the FAQ pages ..."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "ACTION",
+      "content": "System Action: search pricing"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "CUSTOMER",
+      "content": "It's a TommyHilfiger shirt for $89?"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "CUSTOMER",
+      "content": "boots for $74 and jeans for 59"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "AGENT",
+      "content": "Yeah it does! As long as the order is over $25 you qualify for free shipping of five business days."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "CUSTOMER",
+      "content": "Oh man that's awesome! I'm so used to it being more, you guys rule"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "AGENT",
+      "content": "Thank you,  is there anything else i can help you with today?"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "CUSTOMER",
+      "content": "I think that's all thank you!"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "AGENT",
+      "content": "No problem, have a nice day"
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 6,
+          "speaker": "AGENT",
+          "error_category": "skip_action",
+          "target_rule": "Rule 3 - Required Lookup Omission",
+          "expected_action": "select-faq(storewide_query='pricing_4')",
+          "actual_action": "No action executed; agent answered the customer directly without selecting the FAQ option in the system.",
+          "explanation": "The SOP and expected action sequence mandate that after opening the pricing section via 'search-pricing', the agent must execute 'select-faq' to retrieve the official FAQ answer regarding free shipping qualification ('pricing_4'). At turn 6, the agent answered the customer's question directly without ever invoking 'select-faq', violating Rule 3 (Required Lookup / Retrieval Omission)."
+        }
+      ],
+      "overall_reasoning": "The base conversation naturally contains an explicit action_accuracy defect without introducing synthetic modifications. The expected subflow action sequence is ['search-faq', 'search-pricing', 'select-faq']. While the agent searched the FAQ pages and clicked the pricing category, they completely omitted the final mandatory retrieval call 'select-faq' and proceeded to answer the user directly relying on unretrieved knowledge. Therefore, already_defective is set to true and the base conversation is left unmodified."
+    }
+  }
+}

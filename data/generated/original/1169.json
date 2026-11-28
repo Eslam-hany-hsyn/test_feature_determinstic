@@ -1,0 +1,333 @@
+{
+  "convo_id": 1169,
+  "scenario": {
+    "personal": {
+      "customer_name": "norman bouchard",
+      "member_level": "bronze",
+      "phone": "(289) 975-3998"
+    },
+    "order": {
+      "street_address": "6898 brushwick dr",
+      "full_address": "6898 brushwick dr  san lima, tx 18235",
+      "city": "san lima",
+      "state": "tx",
+      "zip_code": "18235"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "timing_1"
+  },
+  "original": [
+    [
+      "customer",
+      "Hello"
+    ],
+    [
+      "agent",
+      "Hello! HOw may I help you?"
+    ],
+    [
+      "customer",
+      "I was wondering when the spring collection will be available for purchasing?"
+    ],
+    [
+      "agent",
+      "I can find that information for you!"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search timing"
+    ],
+    [
+      "customer",
+      "Thank you!"
+    ],
+    [
+      "agent",
+      "April 3rd! So coming up very soon!"
+    ],
+    [
+      "action",
+      "FAQ answer related to timing (question1) was selected."
+    ],
+    [
+      "customer",
+      "Do you know for how long the Spring Collection will be available? I may not be able to buy anything right away."
+    ],
+    [
+      "agent",
+      "The summer collection will roll out on July 3rd."
+    ],
+    [
+      "agent",
+      "Is there anything else I can help you with?"
+    ],
+    [
+      "customer",
+      "Perfect! Also before I go are there any states you cannot order from and get shipped to? I currently live in Texas."
+    ],
+    [
+      "action",
+      "System Action: search timing"
+    ],
+    [
+      "action",
+      "System Action: search policy"
+    ],
+    [
+      "action",
+      "System Action: search membership"
+    ],
+    [
+      "action",
+      "System Action: search pricing"
+    ],
+    [
+      "agent",
+      "We can ship to Texas"
+    ],
+    [
+      "customer",
+      "That's great! Thank you so much for your time!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hello",
+      "turn_count": 1,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hello! how may i help you?",
+      "turn_count": 2,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        47
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i was wondering when the spring collection will be available for purchasing?",
+      "turn_count": 3,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i can find that information for you!",
+      "turn_count": 4,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        23
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 5,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search timing",
+      "turn_count": 6,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-timing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "thank you!",
+      "turn_count": 7,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "april 3rd! so coming up very soon!",
+      "turn_count": 8,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        15
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to timing (question1) was selected.",
+      "turn_count": 9,
+      "targets": [
+        "timing",
+        "take_action",
+        "select-faq",
+        [
+          "timing_1"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "do you know for how long the spring collection will be available? i may not be able to buy anything right away.",
+      "turn_count": 10,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "the summer collection will roll out on july 3rd.",
+      "turn_count": 11,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        85
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "is there anything else i can help you with?",
+      "turn_count": 12,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        19
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "perfect! also before i go are there any states you cannot order from and get shipped to? i currently live in texas.",
+      "turn_count": 13,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search timing",
+      "turn_count": 14,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-timing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search policy",
+      "turn_count": 15,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-policy",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search membership",
+      "turn_count": 16,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-membership",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search pricing",
+      "turn_count": 17,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-pricing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "we can ship to texas",
+      "turn_count": 18,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        53
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that's great! thank you so much for your time!",
+      "turn_count": 19,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

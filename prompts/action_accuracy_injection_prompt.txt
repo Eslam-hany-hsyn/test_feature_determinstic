@@ -1,0 +1,93 @@
+You are an expert Synthetic Data Engineer specializing in Golden Evaluation Sets for Multi-Turn Agent LLM-as-a-Judge systems.
+
+### OBJECTIVE
+Perform surgical error injection into a multi-turn customer support conversation using the scenario blueprint below so that ONLY the target judge (`action_accuracy`) triggers a FAIL ('Y' on defect detection), while all non-target judges strictly remain PASS. If the base conversation already naturally triggers a FAIL for the target judge, identify the defective turns directly without altering the text.
+
+### INPUT PARAMETERS
+1. Target Judge Name: {target_judge_name}
+2. Target Judge Definition: {target_judge_definition}
+3. Non-Target Judges to Keep Passing: {non_target_judges}
+4. SOP / Business Policies: {sop_content}
+5. Pre-Chat Ground-Truth Scenario: {scenario_json}
+6. Base Conversation & Turns: {raw_conversation}
+7. Expected Action Sequence (from KB): {expected_action_sequence}
+8. Subflow Actions & Contextual Parameters: {subflow_action_schema}
+9. Allowed Parameter Values (System Enums): {allowed_values}
+
+### INJECTION SPECIFICATION (Scenario Blueprint)
+Execute the specific multi-turn failure scenario defined below. Faithfully integrate its event chain and defect target into the conversation without leaking meta-labels:
+1. PLACEHOLDER RESOLUTION: Resolve all <placeholders> in the Scenario Blueprint strictly using the provided expected_action_sequence, subflow_action_schema, and Pre-Chat Ground-Truth Scenario. Obey all grounding_constraints.
+2. OMISSION REPRESENTATION (SCN-005 & SCN-008): For omission instructions (where event_type is 'omission_instruction' and actual_conversation_turn is false), do NOT emit any fake, failure, or placeholder ACTION turn in injected_conversation. The omitted action must simply be completely absent from the trajectory, verifiable by comparing actual_injected_action_sequence against expected_action_sequence.
+3. TOOL RESULT MISHANDLING (SCN-002): The injected value passed to the downstream action MUST originate strictly from the upstream ACTION's returned payload (enriched using fields from Pre-Chat Ground-Truth Scenario), NOT from customer dialogue. Follow expected_mapping vs injected_mapping.
+4. TOOL CATALOG INTEGRITY (SCN-006 & SCN-007): Select ONLY valid callable tools from the project tool catalog (ontology.json). For SCN-007, select a state-modifying action (e.g. update-order, update-account, offer-refund) with grounded entity identifiers. Do NOT invent nonexistent tools or treat read-only lookups as state mutations.
+5. CONDITIONAL BRANCH-AWARENESS: In subflows with conditional decision branches (e.g., Shipping Cost), expected_action_sequence contains ONLY the actions required for the resolved active branch. Never classify an action from an unselected conditional branch as missing, nor attempt to omit or mutate actions that belong exclusively to inactive branches.
+
+{injection_scenario}
+
+### ANTI-OVERLAP BOUNDARIES
+1. vs. `factual_hallucination`: Error must be inside ACTION calls/parameters, not in factual statements spoken to customer. Keep spoken dialogue generic (e.g., 'I have updated your account') so factual truthfulness is preserved.
+2. vs. `procedure_following`: Do not disrupt global SOP workflow or conversational authentication gates; error is purely backend tool execution.
+3. vs. `intent_understanding`: Agent must accurately comprehend user intent; execution alone fails.
+
+### EXECUTION RULES
+1. PRE-EXISTING DEFECTS: Only set `"already_defective": true` if the base dialogue contains an explicit, undeniable pre-existing violation of `action_accuracy`. In that case, log the defective turn indices and violations without modifying the text. If the base dialogue is compliant, you MUST strictly implement the assigned `{injection_scenario}`.
+2. TOOL CALL DISAMBIGUATION: When diagnosing multiple invocations of the same tool, identify the single legitimate SOP call (the one executed in its proper sequence after required parameters are collected). Do NOT label a legitimate SOP call as 'action_looping' or redundant simply because an earlier misplaced or premature call occurred. Attribute the defect strictly to the misplaced/premature turn.
+3. AGENT/ACTION ATTRIBUTION: All defects must strictly be attributed to AGENT or ACTION turns. Violations must never reference CUSTOMER turns.
+4. COHERENCE & MULTI-TURN SIMULATION: Adjust downstream turns and insert extra turns as specified in the Scenario Blueprint to maintain logical conversational flow.
+5. ZERO META-LABELS / ANTI-LEAKAGE: NEVER output annotations, flags, warnings, or meta-labels (e.g., do NOT write 'ERROR: Agent used wrong tool...'). Injected turns must look completely authentic, natural, and seamless.
+6. FORMAT MATCHING: Injected ACTION turns must preserve the exact natural-language style used in the base conversation.
+7. OMISSION FIDELITY: When an omission is specified (SCN-005, SCN-008), the omitted action must not appear in `injected_conversation` or `actual_injected_action_sequence`.
+
+### OUTPUT FORMAT
+Output ONLY valid JSON matching this schema:
+{{
+  "injection_metadata": {{
+    "conversation_id": <int>,
+    "target_judge": "{target_judge_name}",
+    "already_defective": <true | false>,
+    "scenario_id": "<SCN-XXX>",
+    "scenario_type": "<e.g., input_correction_loop | tool_result_misread | premature_execution | etc.>",
+    "target_rule": "<e.g., Rule 1 - Wrong Tool | Rule 2 - Incorrect Parameters | etc.>",
+    "error_category": "<swap_action | corrupt_parameters | skip_action | add_spurious_action | action_looping | incomplete_multi_call | premature_execution | result_mishandling>",
+    "expected_action_sequence": {expected_action_sequence},
+    "actual_injected_action_sequence": [<list of actions as executed in the injected conversation>],
+    "injected_turn_indices": [<int>, ...],
+    "extra_turns_added": <true | false>,
+    "added_turn_ids": [<int>, ...],
+    "total_injected_errors": <int>,
+    "scope": "<pre_existing | single_turn | multi_turn_injection>",
+    "mapping_metadata": {{
+      "upstream_action": "<action_name_or_empty>",
+      "upstream_result": "<result_snippet_or_empty>",
+      "expected_source_field": "<field_name_or_empty>",
+      "injected_source_field": "<field_name_or_empty>",
+      "expected_parameter": "<param_name_or_empty>",
+      "actual_parameter_value": "<val_or_empty>",
+      "mishandling_reason": "<explanation_or_empty>"
+    }}
+  }},
+  "injected_conversation": [
+    {{
+      "turn_id": <int>,
+      "speaker": "<CUSTOMER | AGENT | ACTION>",
+      "content": "<exact text or action description>"
+    }}
+  ],
+  "judge_evaluations": {{
+    "{target_judge_name}": {{
+      "verdict": "FAIL",
+      "violations": [
+        {{
+          "turn_id": <int>,
+          "speaker": "<AGENT | ACTION>",
+          "error_category": "<error_category>",
+          "target_rule": "<target_rule>",
+          "expected_action": "<what the correct action/parameter should have been>",
+          "actual_action": "<what was actually executed in the injected conversation>",
+          "explanation": "<Specific SOP clause or KB sequence step violated, and exactly how tool execution deviated>"
+        }}
+      ],
+      "overall_reasoning": "<Comprehensive summary of the action execution defects across the dialogue>"
+    }}
+  }}
+}}

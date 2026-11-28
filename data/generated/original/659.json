@@ -1,0 +1,141 @@
+{
+  "convo_id": 659,
+  "scenario": {
+    "personal": {
+      "customer_name": "alessandro phoenix",
+      "member_level": "silver",
+      "phone": "(732) 984-2481"
+    },
+    "order": {
+      "street_address": "4846 1st ave",
+      "full_address": "4846 1st ave  la fayette, mi 59112",
+      "city": "la fayette",
+      "state": "mi",
+      "zip_code": "59112"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "policy_1"
+  },
+  "original": [
+    [
+      "customer",
+      "Hi"
+    ],
+    [
+      "agent",
+      "Hello, how are you today?"
+    ],
+    [
+      "customer",
+      "What you guy think about that ahoe?"
+    ],
+    [
+      "customer",
+      "I fine and yiu"
+    ],
+    [
+      "agent",
+      "I'm good. How can I help you?"
+    ],
+    [
+      "agent",
+      "Are you still there?"
+    ],
+    [
+      "action",
+      "Account has been pulled up for ."
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hi",
+      "turn_count": 1,
+      "targets": [
+        "policy",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hello, how are you today?",
+      "turn_count": 2,
+      "targets": [
+        "policy",
+        "retrieve_utterance",
+        null,
+        [],
+        47
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "what you guy think about that ahoe?",
+      "turn_count": 3,
+      "targets": [
+        "policy",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i fine and yiu",
+      "turn_count": 4,
+      "targets": [
+        "policy",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i'm good. how can i help you?",
+      "turn_count": 5,
+      "targets": [
+        "policy",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "are you still there?",
+      "turn_count": 6,
+      "targets": [
+        "policy",
+        "retrieve_utterance",
+        null,
+        [],
+        12
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for .",
+      "turn_count": 7,
+      "targets": [
+        "policy",
+        "take_action",
+        "pull-up-account",
+        [
+          "alessandro phoenix"
+        ],
+        -1
+      ]
+    }
+  ]
+}

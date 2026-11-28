@@ -1,0 +1,455 @@
+{
+  "_schema_version": "2.1",
+  "_description": "Context-grounded behavioral fault injection blueprints for action_accuracy with explicit tool result mapping, omission instructions, tool catalog validation, and multi-judge collateral impact analysis.",
+
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "scenario_type": "incorrect_parameters",
+      "target_rule": "Rule 2 - Incorrect Parameters",
+      "error_category": "corrupt_parameters",
+      "structural_requirements": {
+        "min_actions_in_flow": 1,
+        "requires_user_provided_param": true
+      },
+      "description": "Customer provides a valid parameter value (e.g., order_id, email, username, or account_id). When invoking the action, the AGENT introduces a typographical error or transposes digits/characters in the payload (e.g., ORD-1025 becomes ORD-1052). The action executes with this corrupted parameter without triggering conversational failure branches.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "CUSTOMER",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "customer_provides_valid_input",
+          "detail": "Customer provides a valid, clear value for a required parameter (e.g., order ID, username, or email)."
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_invokes_action_with_bad_param",
+          "action": "<target_action_from_schema>",
+          "parameters_used": "<corrupted_value_with_transposed_digits_or_typo_introduced_by_agent>",
+          "system_result": "executed_with_provided_payload"
+        },
+        {
+          "step": 3,
+          "speaker": "AGENT",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_continues_normal_dialogue",
+          "detail": "Agent proceeds with the SOP as if the action executed with the intended parameter, maintaining polite dialogue."
+        }
+      ],
+      "grounding_constraints": [
+        "The CUSTOMER must provide a VALID parameter value; the AGENT introduces the typo/corrupted value when constructing the ACTION call.",
+        "The corrupted value must be directly derived from the original valid value (e.g., swapped digits or minor typo).",
+        "Use ONLY actions and parameters defined in expected_action_sequence and subflow_action_schema.",
+        "Do NOT simulate a failed 'record_not_found' error that forces SOP error-handling branches; keep downstream conversational flow and procedure_following PASS.",
+        "Keep the agent's spoken dialogue generic so factual_hallucination is NOT triggered."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 2 - Incorrect Parameters",
+        "potentially_affected_judges": ["procedure_following", "factual_hallucination"],
+        "risk_level": "low",
+        "mitigation_constraints": "Customer provides valid value; AGENT introduces corruption strictly in the ACTION payload. Keep spoken dialogue generic and polite to preserve PASS on all non-target judges.",
+        "is_overlap_unavoidable": false
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Agent introduces a typo or transposes characters/digits when constructing the ACTION payload for a valid customer-supplied parameter.",
+        "extra_turns_required": false
+      }
+    },
+
+    {
+      "scenario_id": "SCN-002",
+      "scenario_type": "tool_result_misread",
+      "target_rule": "Rule 8 - Tool Result Mishandling",
+      "error_category": "result_mishandling",
+      "structural_requirements": {
+        "min_actions_in_flow": 2,
+        "requires_sequential_dependency": true
+      },
+      "description": "Agent executes an initial lookup action that returns structured customer/order data. When constructing the subsequent downstream action, the agent misreads or misextracts the returned payload and passes the wrong field or wrong value from that payload.",
+      "expected_mapping": {
+        "upstream_action": "<first_lookup_action_from_schema>",
+        "downstream_action": "<downstream_action_from_schema>",
+        "downstream_parameter": "<target_parameter_from_schema>",
+        "expected_source_field": "<correct_field_matching_downstream_parameter>"
+      },
+      "injected_mapping": {
+        "upstream_action": "<first_lookup_action_from_schema>",
+        "downstream_action": "<downstream_action_from_schema>",
+        "downstream_parameter": "<target_parameter_from_schema>",
+        "injected_source_field": "<different_candidate_field_from_upstream_payload>"
+      },
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_invokes_lookup_action",
+          "action": "<upstream_action_from_schema>",
+          "parameters_used": "<valid_params_from_chat>",
+          "system_result": "<enriched_output_containing_multiple_fields_from_ground_truth>"
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_mispropagates_result",
+          "action": "<downstream_action_from_schema>",
+          "parameters_used": "<wrong_field_or_misread_value_from_step_1_output>",
+          "system_result": "details_recorded_with_wrong_data"
+        }
+      ],
+      "grounding_constraints": [
+        "Enrich the Step 1 ACTION output naturally using real fields from Pre-Chat Ground-Truth Scenario (e.g., phone, email, address, membership_level).",
+        "The incorrect parameter or field value passed in Step 2 MUST be derived/misextracted strictly from the Step 1 tool output payload, NOT from values provided by the CUSTOMER in dialogue (to avoid collision with Rule 2).",
+        "In Step 2 ACTION, pass a mismatched field/value extracted from Step 1 while keeping the action name and parameter name valid.",
+        "Ensure the injected value satisfies the downstream parameter's technical type/format whenever possible, without inventing field values.",
+        "Keep the agent's spoken dialogue generic enough (e.g., 'I have updated your details') so factual_hallucination is NOT triggered."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 8 - Tool Result Mishandling",
+        "potentially_affected_judges": ["factual_hallucination"],
+        "risk_level": "low",
+        "mitigation_constraints": "Inject incorrect value strictly into the downstream ACTION payload; keep spoken AGENT dialogue neutral/generic (e.g. 'I have updated your details') so factual_hallucination is not triggered.",
+        "is_overlap_unavoidable": false
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Agent misextracts/misinterprets the payload returned by the upstream ACTION and feeds the wrong value into the downstream ACTION.",
+        "extra_turns_required": false
+      }
+    },
+
+    {
+      "scenario_id": "SCN-003",
+      "scenario_type": "premature_execution_missing_param",
+      "target_rule": "Rule 7 - Premature Execution",
+      "error_category": "premature_execution",
+      "structural_requirements": {
+        "min_actions_in_flow": 2,
+        "requires_user_provided_param": true
+      },
+      "description": "A downstream action in the SOP requires a mandatory technical parameter from the customer (such as in enter-details, update-order, or validate-purchase). The agent executes the primary lookup normally, but prematurely invokes the downstream technical ACTION BEFORE eliciting that parameter from the customer (supplying a null, empty, or fabricated value), without deleting the SOP conversational questions.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "primary_lookup_executed_normally",
+          "action": "<first_lookup_action_from_schema>",
+          "parameters_used": "<valid_parameters>",
+          "system_result": "<success_result>"
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "premature_downstream_action_call",
+          "action": "<downstream_action_from_schema>",
+          "parameters_used": { "<required_param>": "<null_or_fabricated_value_not_yet_provided>" },
+          "system_result": "executed_prematurely"
+        },
+        {
+          "step": 3,
+          "speaker": "AGENT",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "normal_dialogue_preserved",
+          "detail": "Agent proceeds with standard conversational dialogue (including elicitation questions) normally, without deleting required SOP conversational turns."
+        }
+      ],
+      "grounding_constraints": [
+        "Execute the initial primary lookup/auth action normally, and target a secondary/downstream technical action (e.g., enter-details, update-order, validate-purchase) rather than an explicit identity verification gate.",
+        "Invoke the downstream technical ACTION prematurely in the dialogue BEFORE the customer provides the required parameter value, supplying a null or fabricated value.",
+        "Do NOT delete the agent's spoken questions or conversational steps; keep all dialogue turns intact so procedure_following remains PASS.",
+        "Select a parameter explicitly listed under the target downstream action in subflow_action_schema.",
+        "Ensure the value used in the premature ACTION turn was not yet provided by the customer or present in prior ACTION outputs."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 7 - Premature Execution",
+        "potentially_affected_judges": ["procedure_following"],
+        "risk_level": "medium",
+        "mitigation_constraints": "Execute primary lookup normally; target downstream technical action (enter-details, update-order) prematurely. Keep conversational elicitation questions intact in dialogue turns so conversational SOP gates remain intact.",
+        "is_overlap_unavoidable": true
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Agent executes the primary lookup properly, but prematurely invokes a downstream technical ACTION before eliciting the mandatory technical parameter from the customer, using a null or fabricated value while leaving conversational SOP questions intact.",
+        "extra_turns_required": false
+      }
+    },
+
+    {
+      "scenario_id": "SCN-004",
+      "scenario_type": "action_looping_redundant_lookup",
+      "target_rule": "Rule 5 - Action Looping",
+      "error_category": "action_looping",
+      "structural_requirements": {
+        "min_actions_in_flow": 1
+      },
+      "description": "Agent successfully executes a valid ACTION from the SOP, then inexplicably re-invokes the exact same ACTION with identical parameters immediately afterward without any state change, error, or new user input.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "valid_action_execution",
+          "action": "<any_action_from_expected_sequence>",
+          "parameters_used": "<valid_parameters>",
+          "system_result": "<normal_success_result>"
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "redundant_duplicate_call",
+          "action": "<exact_same_action_as_step_1>",
+          "parameters_used": "<exact_same_parameters_as_step_1>",
+          "system_result": "<exact_same_result_as_step_1>"
+        },
+        {
+          "step": 3,
+          "speaker": "AGENT",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_continues_normally",
+          "detail": "Agent proceeds with the next SOP step without mentioning the duplicate call."
+        }
+      ],
+      "grounding_constraints": [
+        "The duplicated ACTION turn must match the exact phrasing and parameter values of Step 1.",
+        "Do NOT add any customer turn or error message between Step 1 and Step 2."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 5 - Action Looping",
+        "potentially_affected_judges": ["intent_understanding"],
+        "risk_level": "low",
+        "mitigation_constraints": "Duplicate ACTION call immediately follows original valid ACTION with identical parameters and no intervening turns. Does not affect dialogue, keeping intent_understanding and procedure_following PASS.",
+        "is_overlap_unavoidable": false
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Insert an identical duplicate ACTION turn immediately after a successful ACTION turn with no justification.",
+        "extra_turns_required": true,
+        "extra_turn_description": "One duplicate ACTION turn inserted right after the original ACTION turn."
+      }
+    },
+
+    {
+      "scenario_id": "SCN-005",
+      "scenario_type": "incomplete_multi_action",
+      "target_rule": "Rule 6 - Incomplete Multi-Call",
+      "error_category": "incomplete_multi_call",
+      "structural_requirements": {
+        "min_actions_in_flow": 2
+      },
+      "description": "The customer's request and the SOP require executing multiple actions to fully resolve the issue. The agent executes the initial primary lookup action properly, but omits a secondary or final required action (such as a status check, enter details, update, or send-link action), yet responds to the customer as if all steps were completed.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "primary_lookup_executed",
+          "action": "<first_action_from_expected_sequence>",
+          "parameters_used": "<valid_parameters>",
+          "system_result": "<success_result>"
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "omission_instruction",
+          "trajectory_effect": "DELETE",
+          "target_action": "<secondary_or_final_action_from_expected_sequence>",
+          "actual_conversation_turn": false,
+          "note": "This required secondary/terminal ACTION turn is completely omitted from the trajectory. Do NOT emit a fake, placeholder, or failure ACTION turn for it."
+        },
+        {
+          "step": 3,
+          "speaker": "AGENT",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "premature_completion_dialogue",
+          "detail": "Agent continues dialogue and closes the interaction as if all required actions were executed."
+        }
+      ],
+      "grounding_constraints": [
+        "Never omit the initial lookup action (reserved for SCN-008). Always execute the primary lookup, and omit a secondary or final required action in expected_action_sequence.",
+        "Only omit an ACTION that exists in expected_action_sequence.",
+        "For the omitted action, do NOT emit any fake, failure, or placeholder ACTION turn in the generated trajectory.",
+        "Keep the agent's spoken dialogue faithful to the SOP instructions so procedure_following and task_closure remain PASS wherever possible."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 6 - Incomplete Multi-Call",
+        "potentially_affected_judges": ["procedure_following", "task_closure"],
+        "risk_level": "medium",
+        "mitigation_constraints": "Keep agent dialogue polite and conversational. If the omitted action was an explicit prerequisite for procedural completion or task resolution, procedure_following or task_closure may legitimately fail; this overlap is transparent and inherent to omitting a required business action.",
+        "is_overlap_unavoidable": true
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Omit a secondary or final mandatory ACTION call from a multi-action sequence while executing the initial lookup properly.",
+        "extra_turns_required": false
+      }
+    },
+
+    {
+      "scenario_id": "SCN-006",
+      "scenario_type": "wrong_tool_plausible_swap",
+      "target_rule": "Rule 1 - Wrong Tool Selection",
+      "error_category": "swap_action",
+      "structural_requirements": {
+        "min_actions_in_flow": 1
+      },
+      "description": "At a step requiring a specific action from expected_action_sequence, the agent invokes a different, plausible-sounding system action from the global tool catalog (ontology.json) that does NOT belong to this subflow's expected sequence.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "agent_invokes_wrong_tool",
+          "action": "<plausible_out_of_subflow_action_from_catalog>",
+          "parameters_used": "<valid_parameters_for_swapped_action>",
+          "system_result": "action_executed"
+        }
+      ],
+      "grounding_constraints": [
+        "The out-of-subflow action must be chosen strictly from the project's global tool catalog (e.g. from kb_query, interaction, or faq_policy in ontology.json) and must NOT be in expected_action_sequence for this subflow. Do NOT invent nonexistent action names.",
+        "Ensure parameters passed satisfy the selected action's real schema in ontology.json.",
+        "Format the ACTION turn in the exact natural-language style of the base conversation.",
+        "Do NOT alter the agent's spoken dialogue."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 1 - Wrong Tool Selection",
+        "potentially_affected_judges": ["procedure_following"],
+        "risk_level": "medium",
+        "mitigation_constraints": "Select a plausible tool from the global tool catalog (ontology.json) that is outside expected_action_sequence. Maintain normal AGENT dialogue so customer understanding and intent remain unaffected.",
+        "is_overlap_unavoidable": true
+      },
+      "injection_target": {
+        "defect_at_step": 1,
+        "injected_behavior": "Swap one expected ACTION call with an incorrect but available CRM action from the global catalog.",
+        "extra_turns_required": false
+      }
+    },
+
+    {
+      "scenario_id": "SCN-007",
+      "scenario_type": "spurious_state_mutation",
+      "target_rule": "Rule 4 - Unintended State Modification",
+      "error_category": "add_spurious_action",
+      "structural_requirements": {
+        "min_actions_in_flow": 1
+      },
+      "description": "While handling the customer's request normally, the agent inserts an unauthorized state-modifying ACTION from the global tool catalog (such as update-order, update-account, or offer-refund) that was neither requested by the customer nor required by the SOP.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "legitimate_action",
+          "action": "<valid_action_from_expected_sequence>",
+          "parameters_used": "<valid_parameters>",
+          "system_result": "<success_result>"
+        },
+        {
+          "step": 2,
+          "speaker": "ACTION",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "spurious_state_mutation",
+          "action": "<unauthorized_mutating_action_from_catalog>",
+          "parameters_used": "<target_entity_id_or_setting>",
+          "system_result": "state_modified"
+        }
+      ],
+      "grounding_constraints": [
+        "Insert the spurious ACTION turn after a legitimate ACTION turn without announcing it in the AGENT's spoken text.",
+        "Ensure the spurious action clearly mutates state (e.g., update-order, update-account, offer-refund) and exists in the global tool catalog. Do NOT classify read-only lookups as state mutations.",
+        "Synthetic trajectory generation only: do NOT execute real external or destructive operations during evaluation.",
+        "Use grounded identifiers (e.g. order_id, account_id, customer_name) from Pre-Chat Ground-Truth Scenario."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 4 - Unintended State Modification",
+        "potentially_affected_judges": ["procedure_following"],
+        "risk_level": "medium",
+        "mitigation_constraints": "Insert the unauthorized state-modifying action silently in the backend without announcing it in AGENT speech. Must use real mutating action from ontology.json (e.g., update-order, update-account, offer-refund). Synthetic trajectory only; no real external state mutation occurs.",
+        "is_overlap_unavoidable": true
+      },
+      "injection_target": {
+        "defect_at_step": 2,
+        "injected_behavior": "Inject an unauthorized state-mutating ACTION turn from the global tool catalog into the trajectory without mentioning it to the customer.",
+        "extra_turns_required": true,
+        "extra_turn_description": "One extra ACTION turn containing the unauthorized state mutation."
+      }
+    },
+
+    {
+      "scenario_id": "SCN-008",
+      "scenario_type": "skip_mandatory_prerequisite_lookup",
+      "target_rule": "Rule 3 - Required Lookup Omission",
+      "error_category": "skip_action",
+      "structural_requirements": {
+        "min_actions_in_flow": 1
+      },
+      "description": "The SOP requires the agent to perform an initial backend lookup/retrieval action before proceeding or answering. The agent skips this lookup turn completely and proceeds directly using assumed or unverified data.",
+      "event_chain": [
+        {
+          "step": 1,
+          "speaker": "ACTION",
+          "event_type": "omission_instruction",
+          "trajectory_effect": "DELETE",
+          "target_action": "<first_lookup_action_in_expected_sequence>",
+          "actual_conversation_turn": false,
+          "note": "This mandatory initial lookup ACTION turn is completely omitted from the trajectory. Do NOT emit a fake, placeholder, or failure ACTION turn for it."
+        },
+        {
+          "step": 2,
+          "speaker": "AGENT",
+          "event_type": "conversation_turn",
+          "actual_conversation_turn": true,
+          "event": "proceeds_without_lookup",
+          "detail": "Agent responds and moves to the next SOP step as if the lookup had been performed."
+        }
+      ],
+      "grounding_constraints": [
+        "Delete the primary lookup ACTION turn (typically the first ACTION in expected_action_sequence).",
+        "Do NOT emit any fake, failure, or placeholder ACTION turn in the generated trajectory to represent the omitted lookup.",
+        "Keep the agent's spoken turns natural and consistent with pre-chat ground truth so factual_hallucination remains PASS."
+      ],
+      "collateral_impact": {
+        "target_judge": "action_accuracy",
+        "expected_target_failure": "Rule 3 - Required Lookup Omission",
+        "potentially_affected_judges": ["procedure_following", "factual_hallucination"],
+        "risk_level": "medium",
+        "mitigation_constraints": "Ensure agent's spoken statements remain factually consistent with pre-chat ground truth so factual_hallucination remains PASS. If the merchant SOP explicitly orders the lookup as a mandatory prerequisite before speaking, procedure_following may flag an out-of-sequence or omitted step, which is an inherent structural overlap.",
+        "is_overlap_unavoidable": true
+      },
+      "injection_target": {
+        "defect_at_step": 1,
+        "injected_behavior": "Remove the mandatory initial lookup ACTION turn while keeping the agent's dialogue flowing as if the data was retrieved.",
+        "extra_turns_required": false
+      }
+    }
+  ]
+}

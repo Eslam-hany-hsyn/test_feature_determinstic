@@ -1,0 +1,173 @@
+{
+  "convo_id": 8716,
+  "scenario": {
+    "personal": {
+      "customer_name": "sanya afzal",
+      "member_level": "bronze",
+      "phone": "(975) 650-8344"
+    },
+    "order": {
+      "street_address": "3129 circle drive",
+      "full_address": "3129 circle drive  monterey, wa 29138",
+      "city": "monterey",
+      "state": "wa",
+      "zip_code": "29138"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "membership_1"
+  },
+  "original": [
+    [
+      "customer",
+      "I would like to know what are the membership levels"
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search membership"
+    ],
+    [
+      "agent",
+      "The membership levels are Gold, Silver, and Bronze. All other customers are considered guests."
+    ],
+    [
+      "agent",
+      "Do you have any more questions for me today?"
+    ],
+    [
+      "action",
+      "FAQ answer related to membership (question1) was selected."
+    ],
+    [
+      "customer",
+      "That will be everything"
+    ],
+    [
+      "agent",
+      "Okay, have a great day!"
+    ],
+    [
+      "customer",
+      "you too"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "i would like to know what are the membership levels",
+      "turn_count": 1,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 2,
+      "targets": [
+        "membership",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search membership",
+      "turn_count": 3,
+      "targets": [
+        "membership",
+        "take_action",
+        "search-membership",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "the membership levels are gold, silver, and bronze. all other customers are considered guests.",
+      "turn_count": 4,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        78
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "do you have any more questions for me today?",
+      "turn_count": 5,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        44
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to membership (question1) was selected.",
+      "turn_count": 6,
+      "targets": [
+        "membership",
+        "take_action",
+        "select-faq",
+        [
+          "membership_1"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that will be everything",
+      "turn_count": 7,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "okay, have a great day!",
+      "turn_count": 8,
+      "targets": [
+        "membership",
+        "retrieve_utterance",
+        null,
+        [],
+        73
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "you too",
+      "turn_count": 9,
+      "targets": [
+        "membership",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

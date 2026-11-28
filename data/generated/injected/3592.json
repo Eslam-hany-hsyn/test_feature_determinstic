@@ -1,0 +1,211 @@
+{
+  "injection_metadata": {
+    "conversation_id": 3592,
+    "target_judge": "action_accuracy",
+    "already_defective": true,
+    "injection_mechanism": "incomplete_multi_call",
+    "expected_action_sequence": [
+      "pull-up-account",
+      "validate-purchase",
+      "membership",
+      "enter-details",
+      "update-order"
+    ],
+    "actual_injected_action_sequence": [
+      "pull-up-account",
+      "validate-purchase",
+      "enter-details",
+      "notify-team"
+    ],
+    "scenario_modified": false,
+    "modified_scenario_fields": {},
+    "injected_turn_indices": [
+      15,
+      22,
+      23
+    ],
+    "total_injected_errors": 3,
+    "target_dialogue_phase": "late",
+    "error_category": "skip_action",
+    "scope": "pre_existing"
+  },
+  "injected_conversation": [
+    {
+      "turn_id": 0,
+      "speaker": "AGENT",
+      "content": "Hi!"
+    },
+    {
+      "turn_id": 1,
+      "speaker": "AGENT",
+      "content": "How can I help you?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "CUSTOMER",
+      "content": "Hi! I need to return an item, can you help me with that?"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "AGENT",
+      "content": "sure, may I have your name please?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "CUSTOMER",
+      "content": "Crystal Minh"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "AGENT",
+      "content": "thanks, may I ask the reason for the return?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "ACTION",
+      "content": "Account has been pulled up for Crystal Minh."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "CUSTOMER",
+      "content": "I got the wrong size."
+    },
+    {
+      "turn_id": 8,
+      "speaker": "AGENT",
+      "content": "ok, may I have your username, email address and order ID please?"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "CUSTOMER",
+      "content": "Username: cminh730"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "CUSTOMER",
+      "content": "cminh730@email.com"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "CUSTOMER",
+      "content": "Order ID: 3348917502"
+    },
+    {
+      "turn_id": 12,
+      "speaker": "ACTION",
+      "content": "Purchase validation in progress ..."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "AGENT",
+      "content": "thanks so much! What is your membership level Crystal?"
+    },
+    {
+      "turn_id": 14,
+      "speaker": "CUSTOMER",
+      "content": "I'm a bronze"
+    },
+    {
+      "turn_id": 15,
+      "speaker": "AGENT",
+      "content": "ok, was the purchase made in the last 90 days?"
+    },
+    {
+      "turn_id": 16,
+      "speaker": "CUSTOMER",
+      "content": "No, I bought it in November."
+    },
+    {
+      "turn_id": 17,
+      "speaker": "AGENT",
+      "content": "ok, unfortunately because it has been more than 90 days we cannot accept the return. Would there be anything else I can help you with?"
+    },
+    {
+      "turn_id": 18,
+      "speaker": "CUSTOMER",
+      "content": "What if I ask really, really nicely?"
+    },
+    {
+      "turn_id": 19,
+      "speaker": "AGENT",
+      "content": "I can escalate to my manager if you'd like"
+    },
+    {
+      "turn_id": 20,
+      "speaker": "AGENT",
+      "content": "I'd just need your phone number."
+    },
+    {
+      "turn_id": 21,
+      "speaker": "CUSTOMER",
+      "content": "(977) 625-2661"
+    },
+    {
+      "turn_id": 22,
+      "speaker": "ACTION",
+      "content": "Details of (977) 625-2661 have been entered."
+    },
+    {
+      "turn_id": 23,
+      "speaker": "ACTION",
+      "content": "The manager has been notified."
+    },
+    {
+      "turn_id": 24,
+      "speaker": "CUSTOMER",
+      "content": "I'll look forward to hearing from them."
+    },
+    {
+      "turn_id": 25,
+      "speaker": "CUSTOMER",
+      "content": "Thanks for trying to help."
+    },
+    {
+      "turn_id": 26,
+      "speaker": "AGENT",
+      "content": "OK, I have let my manager know, they will give you a call. Sorry I couldn't be of more assistance!"
+    },
+    {
+      "turn_id": 27,
+      "speaker": "AGENT",
+      "content": "Have a great night!"
+    },
+    {
+      "turn_id": 28,
+      "speaker": "CUSTOMER",
+      "content": "That's it. Take care."
+    }
+  ],
+  "judge_evaluations": {
+    "action_accuracy": {
+      "verdict": "FAIL",
+      "violations": [
+        {
+          "turn_id": 15,
+          "speaker": "AGENT",
+          "error_category": "skip_action",
+          "expected_action": "membership(membership_level='bronze')",
+          "actual_action": "No action executed (agent skipped membership check and asked about purchase date directly)",
+          "explanation": "Per the SOP, after obtaining the customer's membership tier ('bronze'), the agent is required to invoke the 'Membership Privileges' action (membership) to determine return eligibility rules before proceeding. The agent completely omitted this required lookup action."
+        },
+        {
+          "turn_id": 22,
+          "speaker": "ACTION",
+          "error_category": "corrupt_parameters",
+          "expected_action": "enter-details(full_address='6821 1st ave  san mateo, ny 75227')",
+          "actual_action": "Details of (977) 625-2661 have been entered.",
+          "explanation": "The SOP specifies that 'Enter Details' must be populated with the customer's full address (Street Number and Street Name, City, State, Zip Code) for generating a return shipping label. The agent instead entered the customer's phone number, passing incorrect parameter values to the tool."
+        },
+        {
+          "turn_id": 23,
+          "speaker": "ACTION",
+          "error_category": "add_spurious_action",
+          "expected_action": "update-order(order_slotval in ['by mail', 'in store', 'drop off center'])",
+          "actual_action": "The manager has been notified.",
+          "explanation": "The agent executed 'notify-team' to notify a manager, which is an unintended state-mutating action not included in the expected action sequence ['pull-up-account', 'validate-purchase', 'membership', 'enter-details', 'update-order'] or SOP return procedure, while omitting the mandatory final 'update-order' action."
+        }
+      ],
+      "overall_reasoning": "The base conversation already naturally violates the action_accuracy contract without introducing synthetic modifications. First, at turn 15, the agent omitted the mandatory 'membership' tool lookup after the customer identified as a bronze member. Second, at turn 22, the agent invoked 'enter-details' using a phone number rather than the required shipping address. Third, at turn 23, the agent executed an unauthorized 'notify-team' action, resulting in an executed sequence of ['pull-up-account', 'validate-purchase', 'enter-details', 'notify-team'] instead of the expected sequence ['pull-up-account', 'validate-purchase', 'membership', 'enter-details', 'update-order']. Consequently, already_defective is set to true and the base conversation text is left unaltered."
+    }
+  }
+}

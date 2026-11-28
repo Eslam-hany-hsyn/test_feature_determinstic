@@ -1,0 +1,296 @@
+{
+  "convo_id": 3966,
+  "scenario": {
+    "personal": {
+      "account_id": "n3y0wibq01",
+      "customer_name": "joyce wu",
+      "member_level": "bronze",
+      "phone": "(057) 132-9694"
+    },
+    "order": {
+      "street_address": "8532 primrose ave",
+      "full_address": "8532 primrose ave  la fayette, mi 81440",
+      "city": "la fayette",
+      "num_products": "1",
+      "order_id": "4471206320",
+      "products": "[{'brand': 'guess', 'product_type': 'shirt', 'amount': 59, 'image_url': 'images/guess-shirt.jpeg'}]",
+      "shipping_status": "in transit",
+      "state": "mi",
+      "zip_code": "81440"
+    },
+    "product": {
+      "names": [
+        "guess shirt"
+      ],
+      "amounts": [
+        59
+      ]
+    },
+    "flow": "order_issue",
+    "subflow": "status_delivery_time"
+  },
+  "original": [
+    [
+      "agent",
+      "Thank you for contacting Acme brand. May I have your name please?"
+    ],
+    [
+      "customer",
+      "Hello, I need to check the status of my order as the delivery time is wrong and it needs to be changed"
+    ],
+    [
+      "agent",
+      "ok i will be happy to help you out with that"
+    ],
+    [
+      "agent",
+      "to best assist you, i will need your name, account ID, and order ID please"
+    ],
+    [
+      "customer",
+      "Joyce Wu, N3Y0WIBQ01, 4471206320"
+    ],
+    [
+      "agent",
+      "ok, what time does your delivery need to be changed to?"
+    ],
+    [
+      "action",
+      "Identity verification in progress ..."
+    ],
+    [
+      "customer",
+      "it needs to be next weekend"
+    ],
+    [
+      "action",
+      "Querying the system for an answer ..."
+    ],
+    [
+      "agent",
+      "do you have the shipping status?"
+    ],
+    [
+      "customer",
+      "in transit"
+    ],
+    [
+      "agent",
+      "Ok, I am so sorry Joyce. Since it is already on the way, i can't do anything to help youl"
+    ],
+    [
+      "agent",
+      "I am really sorry. is there anything else i can do?"
+    ],
+    [
+      "customer",
+      "That is all thank you"
+    ],
+    [
+      "agent",
+      "thanks for being a customer.have a great day"
+    ],
+    [
+      "customer",
+      "you too"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "thank you for contacting acme brand. may i have your name please?",
+      "turn_count": 1,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hello, i need to check the status of my order as the delivery time is wrong and it needs to be changed",
+      "turn_count": 2,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok i will be happy to help you out with that",
+      "turn_count": 3,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        55
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "to best assist you, i will need your name, account id, and order id please",
+      "turn_count": 4,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "joyce wu, <account_id>, <order_id>",
+      "turn_count": 5,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, what time does your delivery need to be changed to?",
+      "turn_count": 6,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progress ...",
+      "turn_count": 7,
+      "targets": [
+        "status_delivery_time",
+        "take_action",
+        "verify-identity",
+        [
+          "joyce wu",
+          "n3y0wibq01",
+          "4471206320"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it needs to be next weekend",
+      "turn_count": 8,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "querying the system for an answer ...",
+      "turn_count": 9,
+      "targets": [
+        "status_delivery_time",
+        "take_action",
+        "ask-the-oracle",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "do you have the shipping status?",
+      "turn_count": 10,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        54
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "in transit",
+      "turn_count": 11,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, i am so sorry joyce. since it is already on the way, i can't do anything to help youl",
+      "turn_count": 12,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        97
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i am really sorry. is there anything else i can do?",
+      "turn_count": 13,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        63
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that is all thank you",
+      "turn_count": 14,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thanks for being a customer.have a great day",
+      "turn_count": 15,
+      "targets": [
+        "status_delivery_time",
+        "retrieve_utterance",
+        null,
+        [],
+        34
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "you too",
+      "turn_count": 16,
+      "targets": [
+        "status_delivery_time",
+        null,
+        null,
+        [],
+        -1
+      ]
+    }
+  ]
+}

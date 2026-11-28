@@ -1,0 +1,345 @@
+{
+  "convo_id": 1171,
+  "scenario": {
+    "personal": {
+      "account_id": "apcdys9h3k",
+      "customer_name": "david williams",
+      "member_level": "bronze",
+      "phone": "(332) 196-6492"
+    },
+    "order": {
+      "street_address": "2253 lexington ave",
+      "full_address": "2253 lexington ave  la fayette, ny 62034",
+      "city": "la fayette",
+      "order_id": "7114266876",
+      "state": "ny",
+      "zip_code": "62034"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "subscription_inquiry",
+    "subflow": "manage_pay_bill"
+  },
+  "original": [
+    [
+      "agent",
+      "Hello! Thank you for contacting us today. How can I help you?"
+    ],
+    [
+      "customer",
+      "Hi there - can I pay my subscription fee through this? I tried the portal but it wasn't working"
+    ],
+    [
+      "agent",
+      "Sure I can help you with that! Can I please get your name?"
+    ],
+    [
+      "customer",
+      "My name is David Williams"
+    ],
+    [
+      "action",
+      "Account has been pulled up for David Williams."
+    ],
+    [
+      "agent",
+      "Thank you, David. Can you also provide me with your Account ID and Order ID?"
+    ],
+    [
+      "customer",
+      "My Account ID is APCDYS9H3K and my Order ID is 7114266876"
+    ],
+    [
+      "action",
+      "Identity verification in progess ..."
+    ],
+    [
+      "agent",
+      "Thank you! So our standard subscription fee is $99. How much would you like to pay today?"
+    ],
+    [
+      "customer",
+      "The whole thing"
+    ],
+    [
+      "action",
+      "Details of 99 have been entered."
+    ],
+    [
+      "agent",
+      "Perfect. Do you have a credit card number you'd like me to charge that to?"
+    ],
+    [
+      "customer",
+      "Yes, charge it to 4290 8967 1222 3426"
+    ],
+    [
+      "customer",
+      "It's a Visa"
+    ],
+    [
+      "action",
+      "Details of  4290 8967 1222 3426 have been entered."
+    ],
+    [
+      "action",
+      "Account has been updated with Renew Subscription ."
+    ],
+    [
+      "agent",
+      "Perfect. That is all charged for you. Can I help you with anything else today?"
+    ],
+    [
+      "customer",
+      "Nope, that was all I needed"
+    ],
+    [
+      "agent",
+      "Thank you and have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "agent",
+      "text": "hello! thank you for contacting us today. how can i help you?",
+      "turn_count": 1,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        80
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hi there - can i pay my subscription fee through this? i tried the portal but it wasn't working",
+      "turn_count": 2,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "sure i can help you with that! can i please get your name?",
+      "turn_count": 3,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        91
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my name is david williams",
+      "turn_count": 4,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for david williams.",
+      "turn_count": 5,
+      "targets": [
+        "manage_pay_bill",
+        "take_action",
+        "pull-up-account",
+        [
+          "david williams"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you, david. can you also provide me with your account id and order id?",
+      "turn_count": 6,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        8
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "my account id is <account_id> and my order id is <order_id>",
+      "turn_count": 7,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "identity verification in progess ...",
+      "turn_count": 8,
+      "targets": [
+        "manage_pay_bill",
+        "take_action",
+        "verify-identity",
+        [
+          "david williams",
+          "apcdys9h3k",
+          "7114266876"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you! so our standard subscription fee is $99. how much would you like to pay today?",
+      "turn_count": 9,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        84
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "the whole thing",
+      "turn_count": 10,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of 99 have been entered.",
+      "turn_count": 11,
+      "targets": [
+        "manage_pay_bill",
+        "take_action",
+        "enter-details",
+        [
+          "99"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "perfect. do you have a credit card number you'd like me to charge that to?",
+      "turn_count": 12,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        92
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "yes, charge it to 4290 8967 1222 3426",
+      "turn_count": 13,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "it's a visa",
+      "turn_count": 14,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "details of  4290 8967 1222 3426 have been entered.",
+      "turn_count": 15,
+      "targets": [
+        "manage_pay_bill",
+        "take_action",
+        "enter-details",
+        [
+          "4290 8967 1222 3426"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been updated with renew subscription .",
+      "turn_count": 16,
+      "targets": [
+        "manage_pay_bill",
+        "take_action",
+        "update-account",
+        [
+          "renew subscription"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "perfect. that is all charged for you. can i help you with anything else today?",
+      "turn_count": 17,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        19
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "nope, that was all i needed",
+      "turn_count": 18,
+      "targets": [
+        "manage_pay_bill",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thank you and have a great day!",
+      "turn_count": 19,
+      "targets": [
+        "manage_pay_bill",
+        "retrieve_utterance",
+        null,
+        [],
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "convo_id": 7402,
+  "scenario": {
+    "personal": {
+      "customer_name": "rodriguez domingo",
+      "member_level": "silver",
+      "phone": "(762) 589-7337"
+    },
+    "order": {
+      "street_address": "0099 brushwick dr",
+      "full_address": "0099 brushwick dr  monterey, mi 76043",
+      "city": "monterey",
+      "state": "mi",
+      "zip_code": "76043"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "storewide_query",
+    "subflow": "timing_1"
+  },
+  "original": [
+    [
+      "customer",
+      "When can I expect the fall collection to drop this year?"
+    ],
+    [
+      "agent",
+      "Hello, thank you for contacting us today. How may I help you?"
+    ],
+    [
+      "agent",
+      "Let me see if I can find that information for you. One moment."
+    ],
+    [
+      "action",
+      "Searching the FAQ pages ..."
+    ],
+    [
+      "action",
+      "System Action: search timing"
+    ],
+    [
+      "action",
+      "FAQ answer related to timing (question1) was selected."
+    ],
+    [
+      "agent",
+      "Alright, our seasonal collections usually come out on the third day of the month for that season. Since we're questioning about fall The collection should drop on October 3rd"
+    ],
+    [
+      "customer",
+      "Great, I'm so excited to start my fall wardrobe!  That's all I needed. Have a nice day!"
+    ],
+    [
+      "agent",
+      "You too have a great day!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "when can i expect the fall collection to drop this year?",
+      "turn_count": 1,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "hello, thank you for contacting us today. how may i help you?",
+      "turn_count": 2,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        85
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let me see if i can find that information for you. one moment.",
+      "turn_count": 3,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        68
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "searching the faq pages ...",
+      "turn_count": 4,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-faq",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "system action: search timing",
+      "turn_count": 5,
+      "targets": [
+        "timing",
+        "take_action",
+        "search-timing",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "faq answer related to timing (question1) was selected.",
+      "turn_count": 6,
+      "targets": [
+        "timing",
+        "take_action",
+        "select-faq",
+        [
+          "timing_1"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "alright, our seasonal collections usually come out on the third day of the month for that season. since we're questioning about fall the collection should drop on october 3rd",
+      "turn_count": 7,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        11
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "great, i'm so excited to start my fall wardrobe!  that's all i needed. have a nice day!",
+      "turn_count": 8,
+      "targets": [
+        "timing",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "you too have a great day!",
+      "turn_count": 9,
+      "targets": [
+        "timing",
+        "retrieve_utterance",
+        null,
+        [],
+        79
+      ]
+    }
+  ]
+}

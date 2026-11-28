@@ -1,0 +1,431 @@
+{
+  "convo_id": 1816,
+  "scenario": {
+    "personal": {
+      "account_id": "wmdekz4v6u",
+      "customer_name": "crystal minh",
+      "member_level": "guest",
+      "phone": "(059) 099-2343"
+    },
+    "order": {
+      "street_address": "0086 2nd ave",
+      "full_address": "0086 2nd ave  newark, mi 73015",
+      "city": "newark",
+      "order_id": "7925623576",
+      "state": "mi",
+      "zip_code": "73015"
+    },
+    "product": {
+      "names": [],
+      "amounts": []
+    },
+    "flow": "subscription_inquiry",
+    "subflow": "status_due_date"
+  },
+  "original": [
+    [
+      "customer",
+      "Hi, I have a question about mu premium subscription"
+    ],
+    [
+      "agent",
+      "Ok, I can help you with that."
+    ],
+    [
+      "agent",
+      "Can I get your name or account number?"
+    ],
+    [
+      "customer",
+      "Sure, I'm Crystal Minh"
+    ],
+    [
+      "agent",
+      "Let me just look up your account Crystal."
+    ],
+    [
+      "action",
+      "Account has been pulled up for Crystal Minh."
+    ],
+    [
+      "agent",
+      "What were you wanting to know about your subscription today?"
+    ],
+    [
+      "customer",
+      "Well, first I wanted to check if it was still active - I feel like the renewal date is coming up and wasn't sure if I already missed it..."
+    ],
+    [
+      "agent",
+      "Sure, I can look in to that for you."
+    ],
+    [
+      "agent",
+      "Just one minute please Crystal."
+    ],
+    [
+      "customer",
+      "Sure"
+    ],
+    [
+      "action",
+      "Querying the system for subscription status ..."
+    ],
+    [
+      "agent",
+      "Crystal, I see that your subscription is still active. Your renewal is due in 3 days. The amount due is $49."
+    ],
+    [
+      "customer",
+      "Oh good, thank you!"
+    ],
+    [
+      "customer",
+      "I'll make sure to pay before the due date."
+    ],
+    [
+      "agent",
+      "I will send you a link so you can look this up in the future."
+    ],
+    [
+      "action",
+      "A link will be sent."
+    ],
+    [
+      "customer",
+      "That would be great"
+    ],
+    [
+      "agent",
+      "Do you know your username for logging in to your account?"
+    ],
+    [
+      "customer",
+      "Hmm, I don't remember it..."
+    ],
+    [
+      "agent",
+      "Your usernmame is cminh1"
+    ],
+    [
+      "customer",
+      "Oh, that was quick, thanks!"
+    ],
+    [
+      "agent",
+      "Your very welcome. Is there anything else I can help you with today?"
+    ],
+    [
+      "customer",
+      "No that is it. Have a great day!"
+    ],
+    [
+      "agent",
+      "Thanks, you too, Crystal!"
+    ]
+  ],
+  "delexed": [
+    {
+      "speaker": "customer",
+      "text": "hi, i have a question about mu premium subscription",
+      "turn_count": 1,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "ok, i can help you with that.",
+      "turn_count": 2,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        25
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "can i get your name or account number?",
+      "turn_count": 3,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        63
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sure, i'm crystal minh",
+      "turn_count": 4,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "let me just look up your account crystal.",
+      "turn_count": 5,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        89
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "account has been pulled up for crystal minh.",
+      "turn_count": 6,
+      "targets": [
+        "status_due_date",
+        "take_action",
+        "pull-up-account",
+        [
+          "crystal minh"
+        ],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "what were you wanting to know about your subscription today?",
+      "turn_count": 7,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        39
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "well, first i wanted to check if it was still active - i feel like the renewal date is coming up and wasn't sure if i already missed it...",
+      "turn_count": 8,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "sure, i can look in to that for you.",
+      "turn_count": 9,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        12
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "just one minute please crystal.",
+      "turn_count": 10,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        96
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "sure",
+      "turn_count": 11,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "querying the system for subscription status ...",
+      "turn_count": 12,
+      "targets": [
+        "status_due_date",
+        "take_action",
+        "subscription-status",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "crystal, i see that your subscription is still active. your renewal is due in 3 days. the amount due is $49.",
+      "turn_count": 13,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        80
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh good, thank you!",
+      "turn_count": 14,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "i'll make sure to pay before the due date.",
+      "turn_count": 15,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "i will send you a link so you can look this up in the future.",
+      "turn_count": 16,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        33
+      ]
+    },
+    {
+      "speaker": "action",
+      "text": "a link will be sent.",
+      "turn_count": 17,
+      "targets": [
+        "status_due_date",
+        "take_action",
+        "send-link",
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "that would be great",
+      "turn_count": 18,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "do you know your username for logging in to your account?",
+      "turn_count": 19,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        52
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "hmm, i don't remember it...",
+      "turn_count": 20,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "your usernmame is cminh1",
+      "turn_count": 21,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        86
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "oh, that was quick, thanks!",
+      "turn_count": 22,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "your very welcome. is there anything else i can help you with today?",
+      "turn_count": 23,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        86
+      ]
+    },
+    {
+      "speaker": "customer",
+      "text": "no that is it. have a great day!",
+      "turn_count": 24,
+      "targets": [
+        "status_due_date",
+        null,
+        null,
+        [],
+        -1
+      ]
+    },
+    {
+      "speaker": "agent",
+      "text": "thanks, you too, crystal!",
+      "turn_count": 25,
+      "targets": [
+        "status_due_date",
+        "retrieve_utterance",
+        null,
+        [],
+        87
+      ]
+    }
+  ]
+}
